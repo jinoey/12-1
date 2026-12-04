@@ -27,7 +27,6 @@ nav{display:flex;flex-wrap:wrap;gap:10px;pointer-events:auto}
 .px{font:12px/1 'Press Start 2P',monospace;min-height:44px;padding:0 14px;border:4px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:0;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
 .px:hover{background:var(--ink);color:var(--paper)}
 button:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
-#retro{position:fixed;left:max(4vw,16px);bottom:16px;z-index:3}
 #tip{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);padding:8px 16px;border:4px solid var(--ink);background:var(--paper);font-size:14px;z-index:2;white-space:nowrap}
 #label{position:fixed;pointer-events:none;transform:translate(-50%,-130%);display:none;z-index:2;line-height:0}
 #label img{height:40px;width:auto}
@@ -77,8 +76,7 @@ button:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
 #welcome.show .w1{opacity:1;transform:none}
 #welcome.show .w2{opacity:1;transform:none;transition-delay:.25s}
 #welcome.show .start{opacity:1;transform:none;transition-delay:.6s}
-#sound{position:fixed;left:calc(max(4vw,16px) + 118px);bottom:16px;z-index:3}
-@media(max-width:600px){#sound{left:auto;right:16px}}
+#sound{position:fixed;left:max(4vw,16px);bottom:16px;z-index:3}
 </style>
 </head>
 <body>
@@ -109,7 +107,6 @@ button:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
   <button class="pb" data-k="shop" aria-pressed="false"><img src="btn/shop.png" alt="Shop"></button>
  </nav>
 </header>
-<button id="retro" class="px" aria-pressed="true">RETRO ON</button>
 <button id="sound" class="px" aria-pressed="true">SOUND ON</button>
 <div id="label"><img alt=""></div>
 <p id="tip">드래그해서 섬을 돌리고, 건물을 눌러 보세요</p>
@@ -680,8 +677,6 @@ document.querySelector('.close').addEventListener('click',close);
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>open(b.dataset.k)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))close();});
 controls.addEventListener('start',()=>{document.getElementById('tip').style.display='none';tween=null;});
-const rb=document.getElementById('retro');
-rb.addEventListener('click',()=>{retro=!retro;rb.setAttribute('aria-pressed',retro);rb.textContent=retro?'RETRO ON':'RETRO OFF';size();});
 
 /* 크기: 레트로일 때 화면의 1/2 해상도로 그리고 픽셀 그대로 키움 */
 function size(){const w=stage.clientWidth,h=stage.clientHeight,s=retro?(w<600?1.25:1.5):1;
