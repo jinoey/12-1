@@ -152,6 +152,10 @@ button:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
 li.now .eq{visibility:visible}
 @keyframes eq{0%,100%{height:25%}50%{height:100%}}
 @media(max-width:700px){#ainfo{grid-template-columns:44vw 50vw}}
+#albumui .arr,#playbtn,.cal-nav .px{display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:0}
+#albumui .arr svg{width:20px;height:20px;fill:currentColor;display:block}
+#playbtn svg{width:30px;height:30px;fill:currentColor;display:block}
+.cal-nav .px{width:40px}.cal-nav .px svg{width:14px;height:14px;fill:currentColor;display:block}
 </style>
 </head>
 <body>
@@ -191,9 +195,9 @@ li.now .eq{visibility:visible}
  <button class="px xbtn" type="button" data-x>✕ CLOSE</button>
 </div>
 <div id="albumui" class="ov" aria-label="앨범">
- <button class="px arr l" type="button" aria-label="이전 앨범">◀</button>
- <button id="playbtn" type="button" aria-label="재생">▶</button>
- <button class="px arr r" type="button" aria-label="다음 앨범">▶</button>
+ <button class="px arr l" type="button" aria-label="이전 앨범"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M7.5 1.5 2 5l5.5 3.5z"/></svg></button>
+ <button id="playbtn" type="button" aria-label="재생"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.3 8.6 5 3 8.7z"/></svg></button>
+ <button class="px arr r" type="button" aria-label="다음 앨범"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5 8 5 2.5 8.5z"/></svg></button>
  <div id="ainfo"><div class="c meta"><h3></h3><p></p></div><button class="c" type="button" data-t="tracks" aria-expanded="false">Tracklist</button><button class="c" type="button" data-t="intro" aria-expanded="false" aria-label="앨범 소개">+</button><div class="r tracks"><ol></ol></div><div class="r intro"></div></div>
  <button class="px xbtn" type="button" data-x>✕ CLOSE</button>
 </div>
@@ -932,7 +936,7 @@ drawCal();
 function schedHTML(){const m=MONTHS[CAL.i],[Y,Mo]=m.split('-'),today=new Date().toISOString().slice(0,10);
  const list=EVENTS.filter(e=>e[0].startsWith(m)).sort((a,b)=>a[0]<b[0]?-1:1);
  const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
- return `<div class="cal-nav"><button class="px" type="button" data-cal="-1" ${CAL.i?'':'disabled'} aria-label="이전 달">◀</button><b>${Y}.${Mo}</b><button class="px" type="button" data-cal="1" ${CAL.i<MONTHS.length-1?'':'disabled'} aria-label="다음 달">▶</button></div>`+
+ return `<div class="cal-nav"><button class="px" type="button" data-cal="-1" ${CAL.i?'':'disabled'} aria-label="이전 달"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M7.5 1.5 2 5l5.5 3.5z"/></svg></button><b>${Y}.${Mo}</b><button class="px" type="button" data-cal="1" ${CAL.i<MONTHS.length-1?'':'disabled'} aria-label="다음 달"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5 8 5 2.5 8.5z"/></svg></button></div>`+
   list.map(e=>`<div class="ev${e[0]<today?' past':''}"><time>${e[0].replace(/-/g,'.')}</time><div>${esc(e[1])}</div>${e[2]?`<small>at ${esc(e[2])}</small>`:''}</div>`).join('');}
 document.getElementById('pc').addEventListener('click',e=>{const b=e.target.closest('[data-cal]');if(!b)return;CAL.i=Math.max(0,Math.min(MONTHS.length-1,CAL.i+ +b.dataset.cal));drawCal();document.getElementById('pc').innerHTML=`<h2>SCHEDULE</h2><p class="sub">모래사장 달력 · 2026 공연과 발매</p>`+schedHTML();});
 
@@ -1043,6 +1047,7 @@ function placeTV(){if(!VM.on||!VM.screen||document.fullscreenElement===tvframe)r
  Object.assign(tvframe.style,{left:x0+'px',top:y0+'px',width:(x1-x0)+'px',height:(y1-y0)+'px'});}
 function exitVideo(){VM.on=false;tvui.classList.remove('on');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});phReset();BG.target=1;freeze(false);flyTo(HOME.clone(),new R.Vector3(0,.8,0));}
 /* --- ALBUM: CD 정면 + 정보 그리드 --- */
+const PLAY_I='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.3 8.6 5 3 8.7z"/></svg>',PAUSE_I='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 1.5h2v7h-2zM5.8 1.5h2v7h-2z"/></svg>';
 const albumui=document.getElementById('albumui'),playbtn=document.getElementById('playbtn'),mini=document.getElementById('mini'),ainfo=document.getElementById('ainfo');
 const AM={on:false,face:0,playing:false,track:0};
 const albumOf=()=>ALBUMS[COVERS[coverI][0]];
@@ -1053,9 +1058,9 @@ function renderAlbum(){const a=albumOf();ainfo.querySelector('h3').textContent=a
 function markNow(){ainfo.querySelectorAll('li').forEach(li=>li.classList.toggle('now',AM.playing&&AM.album===coverI&&+li.dataset.i===AM.track));}
 function setAlbum(i){coverI=(i+COVERS.length)%COVERS.length;if(coverTex[coverI]){cdFace.map=coverTex[coverI];cdFace.needsUpdate=true;}cd.rotation.y=AM.face+2.6;renderAlbum();
  if(AM.playing)playTrack(albumOf().tt);}
-function stopAlbum(){AM.playing=false;mini.classList.remove('on');mini.querySelectorAll('iframe').forEach(n=>n.remove());playbtn.textContent='▶';playbtn.setAttribute('aria-label','재생');markNow();}
+function stopAlbum(){AM.playing=false;mini.classList.remove('on');mini.querySelectorAll('iframe').forEach(n=>n.remove());playbtn.innerHTML=PLAY_I;playbtn.setAttribute('aria-label','재생');markNow();}
 function playTrack(i){const a=albumOf(),t=a.tr[i];if(!t)return stopAlbum();AM.track=i;AM.album=coverI;mini.querySelectorAll('iframe').forEach(n=>n.remove());
- const fr=ytFrame(t[1],t[0],'autoplay; encrypted-media');AM.frame=fr;mini.appendChild(fr);mini.querySelector('p').textContent='NOW PLAYING · '+t[0];mini.classList.add('on');AM.playing=true;playbtn.textContent='❚❚';playbtn.setAttribute('aria-label','정지');markNow();
+ const fr=ytFrame(t[1],t[0],'autoplay; encrypted-media');AM.frame=fr;mini.appendChild(fr);mini.querySelector('p').textContent='NOW PLAYING · '+t[0];mini.classList.add('on');AM.playing=true;playbtn.innerHTML=PAUSE_I;playbtn.setAttribute('aria-label','정지');markNow();
  if(isPreview)note('미리보기 창에서는 유튜브가 막혀 있어요. GitHub Pages 주소에서 재생돼요.');}
 addEventListener('message',e=>{if(!AM.frame||e.source!==AM.frame.contentWindow)return;let d;try{d=JSON.parse(e.data);}catch(_){return;}
  if(d&&d.info&&d.info.playerState===0){const a=ALBUMS[COVERS[AM.album][0]];if(AM.track+1<a.tr.length)playTrack(AM.track+1);else stopAlbum();}});
