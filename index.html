@@ -935,11 +935,13 @@ if(document.fonts)document.fonts.load('30px "Hi Melody"','2026 일월화').then(
  tube([[1.27,.35],[1.16,.48],[1.05,.55]],.018,bark2);tube([[1.31,.05],[1.42,.12]],.014,bark2);tube([[1.5,-.75],[1.42,-.95]],.012,bark2);
  [[1.27,.55],[1.31,.15],[1.29,-.3]].forEach(([x,z])=>br.add(at(mesh(new R.DodecahedronGeometry(.05,0),bark2),x,.045,z)));
  br.position.copy(CAL.pos).setY(0).add(V(0,0,0));br.scale.set(1,1,.85);br.rotation.y=Math.atan2(CAL.pos.x,CAL.pos.z);br.children.forEach(c=>c.position.x-=.17);island.add(br);}
+/* 장소 전치사: 공연장·건물은 at, 넓은 야외 공원은 in */
+const prep=pl=>/공원|문화비축기지/.test(pl)?'in':'at';
 function schedHTML(){const m=MONTHS[CAL.i],[Y,Mo]=m.split('-'),today=new Date().toISOString().slice(0,10);
  const list=EVENTS.filter(e=>e[0].startsWith(m)).sort((a,b)=>a[0]<b[0]?-1:1);
  const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
  return `<div class="cal-nav"><button class="px" type="button" data-cal="-1" ${CAL.i?'':'disabled'} aria-label="이전 달"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M7.5 1.5 2 5l5.5 3.5z"/></svg></button><b>${Y}.${Mo}</b><button class="px" type="button" data-cal="1" ${CAL.i<MONTHS.length-1?'':'disabled'} aria-label="다음 달"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5 8 5 2.5 8.5z"/></svg></button></div>`+
-  list.map(e=>`<div class="ev${e[0]<today?' past':''}"><time>${e[0].replace(/-/g,'.')}</time><div>${esc(e[1])}</div>${e[2]?`<small>at ${esc(e[2])}</small>`:''}</div>`).join('');}
+  list.map(e=>`<div class="ev${e[0]<today?' past':''}"><time>${e[0].replace(/-/g,'.')}</time><div>${esc(e[1])}</div>${e[2]?`<small>${prep(e[2])} ${esc(e[2])}</small>`:''}</div>`).join('');}
 document.getElementById('pc').addEventListener('click',e=>{const b=e.target.closest('[data-cal]');if(!b)return;CAL.i=Math.max(0,Math.min(MONTHS.length-1,CAL.i+ +b.dataset.cal));drawCal();document.getElementById('pc').innerHTML=`<h2>SCHEDULE</h2><p class="sub">2026 공연과 발매</p>`+schedHTML();});
 
 /* 모드 버튼: 약 10초 안에 낮/밤으로 */
