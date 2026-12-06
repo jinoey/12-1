@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SIMILE LAND 섬</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Press+Start+2P&family=Noto+Sans+KR:wght@400;700&family=Gothic+A1:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Press+Start+2P&family=Noto+Sans+KR:wght@400;700&family=Gothic+A1:wght@400;500;700;800&family=Hi+Melody&display=swap">
 <style>
 /* VOICE: 동심 + 약간 기묘한 PS1 시절 레트로 게임
    IDEA: 「아이를 찾습니다」 커버처럼 파란 하늘에 달, 무지개, 비눗방울이 뜬 섬
@@ -909,7 +909,7 @@ const jit=(a=1.6)=>(Math.random()-.5)*a;
 function groove(x,draw,w=5){x.save();x.lineCap='round';x.lineJoin='round';x.strokeStyle='rgba(255,246,214,.75)';x.lineWidth=w*.55;x.translate(-1.6,-1.6);draw();x.restore();
  x.save();x.lineCap='round';x.lineJoin='round';x.strokeStyle='rgba(122,86,40,.9)';x.lineWidth=w;draw();x.restore();}
 function stickLine(x,x0,y0,x1,y1,w=5){groove(x,()=>{x.beginPath();x.moveTo(x0+jit(),y0+jit());const n=5;for(let i=1;i<=n;i++)x.lineTo(x0+(x1-x0)*i/n+jit(2.2),y0+(y1-y0)*i/n+jit(2.2));x.stroke();},w);}
-function stickText(x,t,X,Y,size,rot=0){x.save();x.translate(X,Y);x.rotate(rot+jit(.08));x.font=`700 ${size}px "Marker Felt","Comic Sans MS","Chalkboard SE",DOSIyagi,sans-serif`;x.textAlign='center';x.textBaseline='middle';
+function stickText(x,t,X,Y,size,rot=0){x.save();x.translate(X,Y);x.rotate(rot+jit(.08));x.font=`${size*1.25}px "Hi Melody","Marker Felt",sans-serif`;x.textAlign='center';x.textBaseline='middle';
  x.fillStyle='rgba(255,246,214,.75)';x.fillText(t,-1.6,-1.6);x.fillStyle='rgba(118,82,38,.92)';x.fillText(t,0,0);x.restore();}
 function drawCal(){const x=calC.getContext('2d'),W=calC.width,H=calC.height,[Y,Mo]=MONTHS[CAL.i].split('-').map(Number);x.clearRect(0,0,W,H);
  let seed=Y*13+Mo;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};const J=(a=1.6)=>(rnd()-.5)*a;
@@ -924,6 +924,7 @@ function drawCal(){const x=calC.getContext('2d'),W=calC.width,H=calC.height,[Y,M
    groove(x,()=>{const sx=cx+cw*.34,sy=cy-ch*.32;x.beginPath();for(let i=0;i<=5;i++){const a=i*4*Math.PI/5-Math.PI/2;x.lineTo(sx+Math.cos(a)*8,sy+Math.sin(a)*8);}x.stroke();},2.5);}}
  calT.needsUpdate=true;}
 drawCal();
+if(document.fonts)document.fonts.load('30px "Hi Melody"','2026 일월화').then(()=>drawCal()).catch(()=>{});
 {const cm=new R.MeshPhongMaterial({map:calT,transparent:true,depthWrite:false,flatShading:true,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});snap(cm);
  const cg=new R.PlaneGeometry(2.0,1.6);cg.rotateX(-Math.PI/2);const cal=new R.Mesh(cg,cm);cal.position.copy(CAL.pos).setY(.03);cal.rotation.y=Math.atan2(CAL.pos.x,CAL.pos.z);island.add(cal);
  // 나뭇가지 (갈라진 가지 + 잔가지 + 마디)
@@ -939,7 +940,7 @@ function schedHTML(){const m=MONTHS[CAL.i],[Y,Mo]=m.split('-'),today=new Date().
  const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
  return `<div class="cal-nav"><button class="px" type="button" data-cal="-1" ${CAL.i?'':'disabled'} aria-label="이전 달"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M7.5 1.5 2 5l5.5 3.5z"/></svg></button><b>${Y}.${Mo}</b><button class="px" type="button" data-cal="1" ${CAL.i<MONTHS.length-1?'':'disabled'} aria-label="다음 달"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5 8 5 2.5 8.5z"/></svg></button></div>`+
   list.map(e=>`<div class="ev${e[0]<today?' past':''}"><time>${e[0].replace(/-/g,'.')}</time><div>${esc(e[1])}</div>${e[2]?`<small>at ${esc(e[2])}</small>`:''}</div>`).join('');}
-document.getElementById('pc').addEventListener('click',e=>{const b=e.target.closest('[data-cal]');if(!b)return;CAL.i=Math.max(0,Math.min(MONTHS.length-1,CAL.i+ +b.dataset.cal));drawCal();document.getElementById('pc').innerHTML=`<h2>SCHEDULE</h2><p class="sub">모래사장 달력 · 2026 공연과 발매</p>`+schedHTML();});
+document.getElementById('pc').addEventListener('click',e=>{const b=e.target.closest('[data-cal]');if(!b)return;CAL.i=Math.max(0,Math.min(MONTHS.length-1,CAL.i+ +b.dataset.cal));drawCal();document.getElementById('pc').innerHTML=`<h2>SCHEDULE</h2><p class="sub">2026 공연과 발매</p>`+schedHTML();});
 
 /* 모드 버튼: 약 10초 안에 낮/밤으로 */
 const modeBtns=[...document.querySelectorAll('#modes button')];
@@ -997,7 +998,7 @@ function open(k){SFX.open();if(VM.on)exitVideo();if(AM.on)exitAlbum();if(k==='vi
  pc.innerHTML=`<h2>${d.t}</h2><p class="sub">${d.s}</p>${d.h}`;panel.classList.add('open');isOpen=true;offset();controls.autoRotate=false;
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
  const wp=new R.Vector3();g.getWorldPosition(wp);const dir=new R.Vector3(0,0,1).applyQuaternion(g.getWorldQuaternion(new R.Quaternion())).setY(0).normalize();
- if(k==='schedule'){pc.innerHTML=`<h2>SCHEDULE</h2><p class="sub">모래사장 달력 · 2026 공연과 발매</p>`+schedHTML();const c=island.localToWorld(CAL.pos.clone()),n=CAL.pos.clone().setY(0).normalize();flyTo(c.clone().addScaledVector(n,4.2).add(V(0,5.4,0)),c);return;}
+ if(k==='schedule'){pc.innerHTML=`<h2>SCHEDULE</h2><p class="sub">2026 공연과 발매</p>`+schedHTML();const c=island.localToWorld(CAL.pos.clone()),n=CAL.pos.clone().setY(0).normalize();flyTo(c.clone().addScaledVector(n,4.2).add(V(0,5.4,0)),c);return;}
  flyTo(wp.clone().add(dir.multiplyScalar(7)).add(new R.Vector3(0,4,0)),wp.clone().add(new R.Vector3(0,1,0)));}
 /* ===== 뮤직비디오 / 앨범 데이터 =====
    유튜브 링크에서 v= 뒤 11자리 ID를 넣으면 됩니다. 예) https://www.youtube.com/watch?v=kGsZUEJI4I4 → 'kGsZUEJI4I4' */
