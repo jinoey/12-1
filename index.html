@@ -90,6 +90,46 @@ button:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
 #modes{position:fixed;right:max(4vw,16px);bottom:16px;z-index:3;display:flex;gap:10px}
 #modes .px[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 @media(max-width:700px){#modes{bottom:70px}#modes .px{font-size:9px;padding:0 8px}}
+/* 비디오 모드 */
+.ov{position:fixed;inset:0;z-index:4;pointer-events:none;display:none}
+.ov.on{display:block}
+.ov .xbtn{position:fixed;top:84px;right:max(4vw,16px);pointer-events:auto}
+#tvframe{position:fixed;background:#000;pointer-events:auto;overflow:hidden;box-shadow:0 0 18px rgba(140,200,255,.35)}
+#tvframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#tvframe .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font:400 13px/1.3 DOSIyagi,sans-serif;text-align:center;background:#000 center/cover no-repeat;cursor:pointer}
+#tvframe .ph b{font:20px 'Press Start 2P',monospace;text-shadow:2px 2px 0 #000}
+#tvframe .fs{position:absolute;right:6px;bottom:6px;z-index:2;font:9px 'Press Start 2P',monospace;background:rgba(0,0,0,.6);color:#fff;border:2px solid #fff;padding:5px 6px;cursor:pointer;display:none}
+#tvframe.playing .fs{display:block}
+#tvframe:fullscreen{width:100vw!important;height:100vh!important;left:0!important;top:0!important}
+#reel{position:fixed;left:0;right:0;bottom:22px;pointer-events:auto;display:flex;gap:16px;overflow-x:auto;padding:10px max(4vw,16px) 14px;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#reel::-webkit-scrollbar{display:none}
+#reel.drag{cursor:grabbing}
+#reel button{flex:0 0 auto;width:clamp(150px,18vw,230px);aspect-ratio:16/10;border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:#222 center/cover no-repeat;padding:0;position:relative;cursor:pointer;color:#fff}
+#reel button span{position:absolute;left:0;right:0;bottom:0;padding:5px 7px;background:rgba(0,0,0,.65);font:400 12px/1.2 DOSIyagi,sans-serif;text-align:left}
+#reel button[aria-pressed=true]{outline:4px solid var(--yel);outline-offset:2px}
+#reel .add{background:var(--paper);color:var(--ink);font:400 12px/1.4 DOSIyagi,sans-serif;padding:10px;text-align:center}
+/* 앨범 모드 */
+#albumui .arr{position:fixed;top:50%;transform:translateY(-50%);pointer-events:auto;font-size:20px;min-width:56px;min-height:56px}
+#albumui .arr.l{left:max(6vw,20px)}#albumui .arr.r{right:max(6vw,20px)}
+#playbtn{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:4px solid var(--ink);background:rgba(255,255,255,.92);box-shadow:4px 4px 0 var(--ink);pointer-events:auto;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--ink);padding:0}
+#playbtn:active{transform:translate(calc(-50% + 3px),calc(-50% + 3px));box-shadow:1px 1px 0 var(--ink)}
+#albumtitle{position:fixed;left:50%;bottom:14vh;transform:translateX(-50%);pointer-events:none;background:var(--paper);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 14px;font:400 16px/1.2 DOSIyagi,sans-serif;white-space:nowrap}
+#albumtitle small{display:block;font-size:11px;opacity:.7;margin-top:3px}
+#mini{position:fixed;right:max(4vw,16px);bottom:80px;width:220px;pointer-events:auto;border:4px solid var(--ink);background:#000;box-shadow:4px 4px 0 var(--ink);display:none}
+#mini.on{display:block}
+#mini p{margin:0;padding:4px 6px;background:var(--paper);font:9px 'Press Start 2P',monospace}
+#mini iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.note{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--paper);border:3px solid var(--ink);padding:6px 10px;font:400 12px/1.3 DOSIyagi,sans-serif;pointer-events:none;opacity:0;transition:opacity .3s;z-index:5;max-width:90vw;text-align:center}
+.note.on{opacity:1}
+/* 스케줄 패널 */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin:4px 0 12px}
+.cal-nav b{font:16px 'Press Start 2P',monospace}
+.cal-nav .px{min-height:36px;padding:0 10px}
+.ev{padding:10px 0;border-bottom:2px dashed #bbb}
+.ev time{font:11px 'Press Start 2P',monospace;color:#005eff}
+.ev div{margin-top:4px;font-weight:700}
+.ev small{display:block;opacity:.7;margin-top:2px}
+.ev.past{opacity:.55}
 </style>
 </head>
 <body>
@@ -123,6 +163,20 @@ button:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
 <button id="sound" class="px" aria-pressed="true">SOUND ON</button>
 <div id="clock" class="px" aria-live="polite">PM 4:00</div>
 <div id="talk" aria-hidden="true"></div>
+<div id="tvui" class="ov" aria-label="뮤직비디오">
+ <div id="tvframe"><div class="ph"><b>▶</b><span>아래에서 뮤직비디오를 골라 주세요</span></div><button class="fs" type="button">FULL</button></div>
+ <div id="reel" role="list"></div>
+ <button class="px xbtn" type="button" data-x>✕ CLOSE</button>
+</div>
+<div id="albumui" class="ov" aria-label="앨범">
+ <button class="px arr l" type="button" aria-label="이전 앨범">◀</button>
+ <button id="playbtn" type="button" aria-label="재생">▶</button>
+ <button class="px arr r" type="button" aria-label="다음 앨범">▶</button>
+ <div id="albumtitle"></div>
+ <button class="px xbtn" type="button" data-x>✕ CLOSE</button>
+</div>
+<div id="mini"><p>NOW PLAYING</p></div>
+<div class="note" id="note"></div>
 <div id="modes" role="group" aria-label="시간 모드"><button class="px" data-mode="day" aria-pressed="true">FIND MY KIDS</button><button class="px" data-mode="night" aria-pressed="false">UNIVERSE PARTY</button></div>
 <div id="label"><img alt=""></div>
 <p id="tip">드래그해서 섬을 돌리고, 건물을 눌러 보세요</p>
@@ -174,7 +228,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  let ok=false;try{const ac=new (window.AudioContext||window.webkitAudioContext)();ok=ac.state==='running';ac.close();}catch(e){}
  if(ok)playSlogan();else{gate.classList.remove('hide');gate.querySelector('button').addEventListener('click',playSlogan,{once:true});}
  function setSound(on){soundOn=on;window.sfxOn=on;[bgm,k1,k2].forEach(a=>{if(on)a.play().catch(()=>{});else a.pause();});sbtn.textContent=on?'SOUND ON':'SOUND OFF';sbtn.setAttribute('aria-pressed',on);}
- welcome.querySelector('.start').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();
+ welcome.querySelector('.start').addEventListener('click',()=>{window.bgStarted=true;if('speechSynthesis'in window)speechSynthesis.cancel();
   k2.currentTime=8;setSound(true);intro.classList.add('out');setTimeout(()=>intro.remove(),900);});
  sbtn.addEventListener('click',()=>setSound(!soundOn));
 })();
@@ -417,7 +471,7 @@ let cd,cdFace,coverTex=[],coverI=0;
  cdFace=snap(new R.MeshPhongMaterial({color:0xffffff,shininess:80,flatShading:true}));
  const disc=new R.Mesh(new R.CylinderGeometry(1.6,1.6,.12,18),[M(0xdddddd),cdFace,cdFace]);disc.rotation.x=Math.PI/2;
  const hole=mesh(new R.CylinderGeometry(.22,.22,.14,8),M(0x222222));hole.rotation.x=Math.PI/2;
- g.add(disc,hole);g.position.set(3.4,4.2,2.2);cd=g;spot('album',g);
+ g.add(disc,hole);g.position.set(3.4,5,2.2);cd=g;spot('album',g);
  const L=new R.TextureLoader();COVERS.forEach(([f],i)=>L.load(`covers/${f}.jpg`,t=>{t.minFilter=R.LinearFilter;t.generateMipmaps=false;t.center.set(.5,.5);t.rotation=Math.PI/2;coverTex[i]=t;if(i===0){cdFace.map=t;cdFace.needsUpdate=true;}}));}
 
 /* shop: 평범한 한국 음료 자판기 + 심아일랜드 로고 패널 */
@@ -513,7 +567,7 @@ function tree(type,s,i){const g=new R.Group(),lm=leafM(type==='pine'?PINE:LEAF,i
  if(type==='poplar'){trunk(g,.7,.12);skirt(g,.25,.55,1.1,1.25,6,lm);skirt(g,.5,.6,.9,2.1,6,lm);g.add(at(mesh(new R.ConeGeometry(.5,.8,6),lm),0,2.95,0));}
  if(type==='bush'){[[0,.35,0,.5],[.5,.3,.15,.38],[-.45,.28,.2,.36]].forEach(([x,y,z,r])=>{g.add(at(mesh(new R.DodecahedronGeometry(r,0),lm),x,y,z));});}
  g.scale.setScalar(s);g.rotation.y=i*1.7;return g;}
-[['oak',1.05,5.6,1.9],['round',.9,-.4,-5.9],['bush',1,4.2,4.4],['poplar',1,3.2,-5.4],['oak',.8,-1,5.6],
+[['oak',1.05,1.3,5.9],['round',.9,-.4,-5.9],['bush',1,4.2,4.4],['poplar',1,3.2,-5.4],['oak',.8,-1,5.6],
  ['pine',1,-4.6,-1.2],['round',.75,-5.2,.6],['bush',.8,-3.4,-4.7],['poplar',1.2,-5.5,-3],['pine',.8,2.6,5.4],
  ['bush',.7,-1.6,4.9],['oak',.65,2.6,3.9],['pine',.6,-1.5,-5.4],['round',.6,5.6,-1.2]]
  .forEach(([t,s,x,z],i)=>island.add(at(tree(t,s,i),x,0,z)));
@@ -694,7 +748,13 @@ const starGeo=new R.BufferGeometry(),sp=[];for(let i=0;i<1100;i++){const v=new R
 starGeo.setAttribute('position',new R.Float32BufferAttribute(sp,3));
 const starM=new R.PointsMaterial({color:0xffffff,size:2,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false});scene.add(new R.Points(starGeo,starM));
 const glowTex=ctex(64,64,(x,w,h)=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h);});
-const moon=new R.Sprite(new R.SpriteMaterial({map:glowTex,color:0xfff6d8,transparent:true,opacity:0,fog:false,depthWrite:false}));moon.position.set(-70,60,-95);moon.scale.set(26,26,1);scene.add(moon);
+const moonTex=ctex(256,256,(x,w,h)=>{x.fillStyle='#fff7dc';x.fillRect(0,0,w,h);for(let k=0;k<26;k++){const r=6+Math.random()*22;x.fillStyle=`rgba(200,185,150,${.25+Math.random()*.3})`;x.beginPath();x.arc(Math.random()*w,Math.random()*h,r,0,7);x.fill();x.fillStyle='rgba(255,255,240,.35)';x.beginPath();x.arc(Math.random()*w,Math.random()*h,r*.4,0,7);x.fill();}});
+const moonBall=new R.Mesh(new R.IcosahedronGeometry(7,2),new R.MeshBasicMaterial({map:moonTex,transparent:true,opacity:0,fog:false}));moonBall.position.set(-52,34,-70);scene.add(moonBall);
+const moonGlow=new R.Sprite(new R.SpriteMaterial({map:glowTex,color:0xfff2c8,transparent:true,opacity:0,fog:false,depthWrite:false,blending:R.AdditiveBlending}));moonGlow.position.copy(moonBall.position);moonGlow.scale.set(70,70,1);scene.add(moonGlow);
+const moonLight=new R.DirectionalLight(0xc8d6ff,0);moonLight.position.copy(moonBall.position);scene.add(moonLight);
+const cdGlow=new R.Sprite(new R.SpriteMaterial({map:glowTex,color:0xbfe6ff,transparent:true,opacity:0,depthWrite:false,blending:R.AdditiveBlending}));cdGlow.scale.set(7,7,1);cdGlow.position.z=-.3;cd.add(cdGlow);
+const cdLight=new R.PointLight(0xcfe8ff,0,7,1.5);cd.add(cdLight);
+const moon={material:{set opacity(v){moonBall.material.opacity=v;moonGlow.material.opacity=v*.75;moonBall.visible=moonGlow.visible=v>.01;moonLight.intensity=v*.7;cdGlow.material.opacity=v*.5;cdLight.intensity=v*1.4;}}};
 // 뮤비 속 하얗게 빛나는 실루엣 댄서들
 const DANCERS=[];
 function dancer(i){const g=new R.Group(),m=new R.MeshBasicMaterial({color:0xf4f4f4,transparent:true,opacity:0,fog:false,depthWrite:false}),body=new R.Group();g.add(body);
@@ -754,7 +814,11 @@ function dancePose(o,t,i){const u=o.k.userData,b=t*2*Math.PI*2+i,h=Math.abs(Math
  else if(st===1){u.aL.rotation.set(-2.8+h*.3,0,-.2);u.aR.rotation.set(0,0,.3+h*.4);}
  else{u.aL.rotation.set(-1.2,0,-.5+h*.5);u.aR.rotation.set(-1.2,0,.5-h*.5);}
  u.head.rotation.set(0,0,Math.sin(b*.5)*.15);if(Math.floor(t/4+i)%3===0)o.k.rotation.y+=.08;}
-function dayNight(t,dt){const az=controls.getAzimuthalAngle();if(DN.lastT!=null&&!document.getElementById('intro')){let d=az-DN.lastT;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;DN.acc=(DN.acc||0)+Math.abs(d);const step=Math.PI/30;if(DN.acc>=step&&(!DN.tickAt||t-DN.tickAt>.06)){DN.acc%=step;DN.tickAt=t;DN.tk=!DN.tk;SFX.tick(DN.tk);}}DN.lastT=az;if(DN.anim&&(!DN.tickAt||t-DN.tickAt>.11)){DN.tickAt=t;DN.tk=!DN.tk;SFX.tick(DN.tk);}if(DN.anim){const a=DN.anim,k=Math.min(1,(t-a.t0)/a.dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;DN.turns=a.from+(a.to-a.from)*e;if(k>=1)DN.anim=null;}
+const BG={duck:1,target:1};
+function bgUpdate(dt){BG.duck+=(BG.target-BG.duck)*Math.min(1,dt*1.4);if(Math.abs(BG.target-BG.duck)<.01)BG.duck=BG.target;
+ const on=window.sfxOn&&window.bgStarted,b=document.getElementById('bgm');if(!b)return;b.volume=.45*BG.duck;
+ ['bgm','kids1','kids2'].forEach(id=>{const a=document.getElementById(id);if(!on)return;if(BG.duck<=0&&!a.paused)a.pause();else if(BG.duck>0&&a.paused)a.play().catch(()=>{});});}
+function dayNight(t,dt){bgUpdate(dt);const az=controls.getAzimuthalAngle();if(DN.lastT!=null&&!document.getElementById('intro')&&!VM.on&&!AM.on&&!tween){let d=az-DN.lastT;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;DN.acc=(DN.acc||0)+Math.abs(d);const step=Math.PI/30;if(DN.acc>=step&&(!DN.tickAt||t-DN.tickAt>.06)){DN.acc%=step;DN.tickAt=t;DN.tk=!DN.tk;SFX.tick(DN.tk);}}DN.lastT=az;if(DN.anim&&(!DN.tickAt||t-DN.tickAt>.11)){DN.tickAt=t;DN.tk=!DN.tk;SFX.tick(DN.tk);}if(DN.anim){const a=DN.anim,k=Math.min(1,(t-a.t0)/a.dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;DN.turns=a.from+(a.to-a.from)*e;if(k>=1)DN.anim=null;}
  else if(DN.last!==null){let d=az-DN.last;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;DN.turns+=Math.abs(d)/(Math.PI*2);}DN.last=az;
  const p=Math.min(1,DN.turns/TURNS);DN.p=DN.anim?p:DN.p+(p-DN.p)*Math.min(1,dt*1.5);const P=DN.p,night=Math.max(0,Math.min(1,(P-.72)/.26)),eve=Math.max(0,Math.min(1,(P-.45)/.2));
  ramp(SKY,P,cA);scene.background.copy(cA);scene.fog.color.copy(cA);
@@ -769,7 +833,70 @@ function dayNight(t,dt){const az=controls.getAzimuthalAngle();if(DN.lastT!=null&
   else if(o.mode==='gone'){const k=(t-o.t0)/.4;o.k.scale.setScalar(Math.max(.001,1.12*(1-k)));if(k>=1)o.k.visible=false;}
   if(o.bub){const v=o.k.localToWorld(V(0,1.3,0)).project(camera);if(v.z>1||!o.k.visible){o.bub.style.display='none';}else{o.bub.style.display='';o.bub.style.left=((v.x+1)/2*innerWidth)+'px';o.bub.style.top=((1-v.y)/2*innerHeight)+'px';}}});
  const hr=Math.min(21,16+P*5.05),hh=Math.floor(hr),mm=Math.floor((hr-hh)*6)*10;clockT.textContent='PM '+(hh-12)+':'+String(mm).padStart(2,'0');clockB.style.width=((1-P)*100)+'%';
- const gone=KIDS.filter(o=>o.mode==='gone').length/5;['kids1','kids2'].forEach((id,j)=>{const a=document.getElementById(id);if(a)a.volume=(j?.4:.28)*(1-.75*gone);});}
+ const gone=KIDS.filter(o=>o.mode==='gone').length/5;['kids1','kids2'].forEach((id,j)=>{const a=document.getElementById(id);if(a)a.volume=(j?.4:.28)*(1-.75*gone)*BG.duck;});}
+
+/* 놀이터 모래사장 + 나뭇가지로 그린 달력 */
+const EVENTS=[
+ ['2026-12-05','심아일랜드 2026 단독콘서트 <굿바이버디!>','무신사개러지'],
+ ['2026-11-22','2026 인땅콘','L7 광명 바이 롯데호텔 그랜드볼룸'],
+ ['2026-11-16',"EP ‘Badoogi’ 발매",''],
+ ['2026-11-07','ASAC한 Playlist #THE SOLUTIONS, 심아일랜드','안산문화예술의전당 달맞이극장'],
+ ['2026-10-24','〈2026 꿈의숲 시즌콘서트 : Fall in Autumn〉','꿈의숲아트센터 퍼포먼스홀'],
+ ['2026-10-04','2026 부산국제록페스티벌','삼락생태공원'],
+ ['2026-09-18','<오늘도 무사히>','부평아트센터'],
+ ['2026-09-05','SOUND PLANET FESTIVAL','파라다이스시티'],
+ ['2026-08-15',"H 3 F Rumblin’ with Asia Tour 2026 - Seoul (Opening Guest)",'KT&G 상상마당 홍대 라이브홀'],
+ ['2026-08-09','2026 SOUND PATH SHOWCASE','현대백화점 킨텍스점 토파즈홀'],
+ ['2026-07-31','2026 INCHEON PENTAPORT ROCK FESTIVAL','송도달빛축제공원'],
+ ['2026-06-21','《𝗟𝙰𝐍𝗗_𝑳𝗔ɴ𝐃_𝙻ＡɴＤ.𝙀𝚇𝑬》','생기스튜디오'],
+ ['2026-05-30','2026 ASIAN POP FESTIVAL','파라다이스시티'],
+ ['2026-05-16','𝟮𝟬𝟮𝟲 𝗟𝗘𝗘 𝗦𝗘𝗨𝗡𝗚 𝗬𝗢𝗢𝗡 𝗖𝗢𝗡𝗖𝗘𝗥𝗧 [밖]','KINTEX 밖 (킨텍스 제2전시장 후면광장)'],
+ ['2026-05-14','〈꿈에서 본 미러볼 : 심아일랜드 x 팔칠댄스〉','무신사개러지'],
+ ['2026-05-13','2026 울산 뒤란','울산문화예술회관 야외공연장'],
+ ['2026-05-07','2026 페스티벌 나다','KT&G 상상마당 라이브홀 홍대'],
+ ['2026-04-26','2026 서울히어로락페스티벌','마포문화비축기지'],
+ ['2026-04-23',"Single ‘OhWah’ 발매",''],
+ ['2026-04-11','2026 KT&G 상상실현 페스티벌','KT&G 상상마당 춘천 아트센터'],
+ ['2026-02-24','[심아일랜드 x 와와와]','KT&G 상상마당 라이브홀 홍대']].sort((a,b)=>a[0]<b[0]?1:-1);
+const MONTHS=[...new Set(EVENTS.map(e=>e[0].slice(0,7)))].sort();
+const CAL={i:MONTHS.length-1,pos:V(4.3,0,1.6)};
+{const td=new Date(),key=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0'),k=MONTHS.indexOf(key);if(k>=0)CAL.i=k;}
+// 모래
+const sandT=tex(128,128,(x,w,h)=>{x.fillStyle='#cfb27a';x.fillRect(0,0,w,h);for(let i=0;i<2600;i++){x.fillStyle=['#c2a36a','#ddc493','#b8985f','#d6bb86'][i%4];x.fillRect(Math.random()*w,Math.random()*h,1,1);}},3,3);
+{const sh=new R.Shape(),N=28;for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,r=(i%N===0?3.1:3.1+Math.sin(a*3)*.25+Math.sin(a*7+1)*.12);const x=Math.cos(a)*r*1.15,y=Math.sin(a)*r;i?sh.lineTo(x,y):sh.moveTo(x,y);}
+ const sg=new R.ShapeGeometry(sh,2);sg.rotateX(-Math.PI/2);const sm=snap(new R.MeshPhongMaterial({color:0xffffff,map:sandT,flatShading:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+ const sand=new R.Mesh(sg,sm);sand.position.set(3.55,.012,.05);sand.rotation.y=.55;island.add(sand);}
+// 달력 (나뭇가지 낙서)
+const calC=document.createElement('canvas');calC.width=640;calC.height=540;const calT=new R.CanvasTexture(calC);calT.minFilter=R.LinearFilter;
+const jit=(a=1.6)=>(Math.random()-.5)*a;
+function groove(x,draw,w=5){x.save();x.lineCap='round';x.lineJoin='round';x.strokeStyle='rgba(255,246,214,.75)';x.lineWidth=w*.55;x.translate(-1.6,-1.6);draw();x.restore();
+ x.save();x.lineCap='round';x.lineJoin='round';x.strokeStyle='rgba(122,86,40,.9)';x.lineWidth=w;draw();x.restore();}
+function stickLine(x,x0,y0,x1,y1,w=5){groove(x,()=>{x.beginPath();x.moveTo(x0+jit(),y0+jit());const n=5;for(let i=1;i<=n;i++)x.lineTo(x0+(x1-x0)*i/n+jit(2.2),y0+(y1-y0)*i/n+jit(2.2));x.stroke();},w);}
+function stickText(x,t,X,Y,size,rot=0){x.save();x.translate(X,Y);x.rotate(rot+jit(.08));x.font=`700 ${size}px "Marker Felt","Comic Sans MS","Chalkboard SE",DOSIyagi,sans-serif`;x.textAlign='center';x.textBaseline='middle';
+ x.fillStyle='rgba(255,246,214,.75)';x.fillText(t,-1.6,-1.6);x.fillStyle='rgba(118,82,38,.92)';x.fillText(t,0,0);x.restore();}
+function drawCal(){const x=calC.getContext('2d'),W=calC.width,H=calC.height,[Y,Mo]=MONTHS[CAL.i].split('-').map(Number);x.clearRect(0,0,W,H);
+ let seed=Y*13+Mo;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};const J=(a=1.6)=>(rnd()-.5)*a;
+ stickText(x,`${Y}. ${Mo}`,W/2,44,48,-.03);stickLine(x,W/2-120,78,W/2+125,74,4);
+ const days=['일','월','화','수','목','금','토'],gx=34,gy=112,cw=(W-68)/7,ch=(H-gy-20)/6;
+ days.forEach((d,i)=>stickText(x,d,gx+cw*i+cw/2,gy-14,22));
+ for(let r=0;r<=6;r++)stickLine(x,gx,gy+ch*r+J(),W-gx,gy+ch*r+J(),r===0?5:3);
+ for(let c=0;c<=7;c++)stickLine(x,gx+cw*c+J(),gy,gx+cw*c+J(),gy+ch*6,c===0||c===7?5:3);
+ const first=new Date(Y,Mo-1,1).getDay(),nd=new Date(Y,Mo,0).getDate(),ev=new Set(EVENTS.filter(e=>e[0].startsWith(MONTHS[CAL.i])).map(e=>+e[0].slice(8)));
+ for(let d=1;d<=nd;d++){const k=first+d-1,cx=gx+cw*(k%7)+cw/2,cy=gy+ch*Math.floor(k/7)+ch/2;stickText(x,String(d),cx,cy,ev.has(d)?28:22);
+  if(ev.has(d)){groove(x,()=>{x.beginPath();for(let a=0;a<=Math.PI*2.25;a+=.25)x.lineTo(cx+Math.cos(a)*(cw*.42+J(4)),cy+Math.sin(a)*(ch*.4+J(4)));x.stroke();},4);
+   groove(x,()=>{const sx=cx+cw*.34,sy=cy-ch*.32;x.beginPath();for(let i=0;i<=5;i++){const a=i*4*Math.PI/5-Math.PI/2;x.lineTo(sx+Math.cos(a)*8,sy+Math.sin(a)*8);}x.stroke();},2.5);}}
+ calT.needsUpdate=true;}
+drawCal();
+{const cm=new R.MeshPhongMaterial({map:calT,transparent:true,depthWrite:false,flatShading:true,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});snap(cm);
+ const cg=new R.PlaneGeometry(2.6,2.2);cg.rotateX(-Math.PI/2);const cal=new R.Mesh(cg,cm);cal.position.copy(CAL.pos).setY(.03);cal.rotation.y=Math.atan2(CAL.pos.x,CAL.pos.z);island.add(cal);
+ // 나뭇가지
+ const st=mesh(new R.CylinderGeometry(.03,.025,1.1,5),M(0x7a5230));st.rotation.set(Math.PI/2-.08,0,1.1);st.position.set(CAL.pos.x+1.2,.04,CAL.pos.z-1.1);island.add(st);}
+function schedHTML(){const m=MONTHS[CAL.i],[Y,Mo]=m.split('-'),today=new Date().toISOString().slice(0,10);
+ const list=EVENTS.filter(e=>e[0].startsWith(m)).sort((a,b)=>a[0]<b[0]?-1:1);
+ const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ return `<div class="cal-nav"><button class="px" type="button" data-cal="-1" ${CAL.i?'':'disabled'} aria-label="이전 달">◀</button><b>${Y}.${Mo}</b><button class="px" type="button" data-cal="1" ${CAL.i<MONTHS.length-1?'':'disabled'} aria-label="다음 달">▶</button></div>`+
+  list.map(e=>`<div class="ev${e[0]<today?' past':''}"><time>${e[0].replace(/-/g,'.')}</time><div>${esc(e[1])}</div>${e[2]?`<small>at ${esc(e[2])}</small>`:''}</div>`).join('');}
+document.getElementById('pc').addEventListener('click',e=>{const b=e.target.closest('[data-cal]');if(!b)return;CAL.i=Math.max(0,Math.min(MONTHS.length-1,CAL.i+ +b.dataset.cal));drawCal();document.getElementById('pc').innerHTML=`<h2>SCHEDULE</h2><p class="sub">모래사장 달력 · 2026 공연과 발매</p>`+schedHTML();});
 
 /* 모드 버튼: 약 10초 안에 낮/밤으로 */
 const modeBtns=[...document.querySelectorAll('#modes button')];
@@ -802,7 +929,7 @@ const keyOf=o=>{while(o){if(o.userData&&o.userData.k)return o;o=o.parent;}return
 function glow(g,on){g.traverse(m=>{if(m.material)[].concat(m.material).forEach(mt=>mt.emissive&&mt.emissive.setHex(on?0x553300:0));});}
 function pick(e){const r=renderer.domElement.getBoundingClientRect();ptr.x=((e.clientX-r.left)/r.width)*2-1;ptr.y=-((e.clientY-r.top)/r.height)*2+1;
  ray.setFromCamera(ptr,camera);const h=ray.intersectObjects(hot,true)[0];return h?keyOf(h.object):null;}
-renderer.domElement.addEventListener('pointermove',e=>{const g=pick(e);
+renderer.domElement.addEventListener('pointermove',e=>{if(VM.on||AM.on){label.style.display='none';return;}const g=pick(e);
  if(g!==hovered){if(hovered)glow(hovered,false);hovered=g;if(g){glow(g,true);limg.src=`btn/${g.userData.k}.png`;limg.alt=g.userData.k;}}
  renderer.domElement.style.cursor=(g||pickExtra(e)||pickBubble(e))?'pointer':'';
  if(g){label.style.display='block';label.style.left=e.clientX+'px';label.style.top=e.clientY+'px';}else label.style.display='none';});
@@ -818,15 +945,75 @@ function pickBubble(e){const r=renderer.domElement.getBoundingClientRect();ptr.x
 const drops=[];{const dm=new R.MeshBasicMaterial({color:0xe8fbff,transparent:true,opacity:.9,depthWrite:false});for(let i=0;i<40;i++){const d=new R.Mesh(new R.OctahedronGeometry(.05,0),dm.clone());d.visible=false;scene.add(d);drops.push(d);}}
 function popBubble(b){const t=performance.now()/1000;b.userData.popT=t;SFX.pop();const r=b.children[0].geometry.parameters.radius;let n=0;
  for(const d of drops){if(d.visible)continue;const dir=new R.Vector3(Math.random()-.5,Math.random()-.3,Math.random()-.5).normalize();d.position.copy(b.position).addScaledVector(dir,r);d.userData={v:dir.multiplyScalar(2+Math.random()*2),t};d.visible=true;d.material.opacity=.9;if(++n>=8)break;}}
-renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const bb=pickBubble(e);if(bb){popBubble(bb);return;}const x=pickExtra(e);
+renderer.domElement.addEventListener('pointerup',e=>{if(VM.on||AM.on)return;if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const bb=pickBubble(e);if(bb){popBubble(bb);return;}const x=pickExtra(e);
  if(x){if(x.lamp){x.lamp.on=!x.lamp.on;x.lamp.on?SFX.lampOn():SFX.lampOff();}else{SFX.kid();kidTalk(x.kid);}return;}const g=pick(e);if(g)open(g.userData.k);});
 
 function flyTo(p,t){tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,s:performance.now(),d:reduce?1:900};}
-function open(k){SFX.open();const g=hot.find(h=>h.userData.k===k),d=DATA[k];
+function open(k){SFX.open();if(VM.on)exitVideo();if(AM.on)exitAlbum();if(k==='video'||k==='album'){if(isOpen){panel.classList.remove('open');isOpen=false;offset();}document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));return k==='video'?videoMode():albumMode();}
+ const g=hot.find(h=>h.userData.k===k),d=DATA[k];
  pc.innerHTML=`<h2>${d.t}</h2><p class="sub">${d.s}</p>${d.h}`;panel.classList.add('open');isOpen=true;offset();controls.autoRotate=false;
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
  const wp=new R.Vector3();g.getWorldPosition(wp);const dir=new R.Vector3(0,0,1).applyQuaternion(g.getWorldQuaternion(new R.Quaternion())).setY(0).normalize();
- flyTo(wp.clone().add(dir.multiplyScalar(k==='schedule'?8.5:7)).add(new R.Vector3(0,4,0)),wp.clone().add(new R.Vector3(0,1,0)));}
+ if(k==='schedule'){pc.innerHTML=`<h2>SCHEDULE</h2><p class="sub">모래사장 달력 · 2026 공연과 발매</p>`+schedHTML();const c=island.localToWorld(CAL.pos.clone()),n=CAL.pos.clone().setY(0).normalize();flyTo(c.clone().addScaledVector(n,4.2).add(V(0,5.4,0)),c);return;}
+ flyTo(wp.clone().add(dir.multiplyScalar(7)).add(new R.Vector3(0,4,0)),wp.clone().add(new R.Vector3(0,1,0)));}
+/* ===== 뮤직비디오 / 앨범 데이터 =====
+   유튜브 링크에서 v= 뒤 11자리 ID를 넣으면 됩니다. 예) https://www.youtube.com/watch?v=kGsZUEJI4I4 → 'kGsZUEJI4I4' */
+const MVS=[
+ {id:'kGsZUEJI4I4',t:'유니버스 파티'},
+ // {id:'', t:'다음 뮤직비디오 제목'},
+];
+const ALBUM_YT={findmykid:'',chulsoo:'',younghee:'',badoogi:'',worriors:'',ohwah:'',nosmoking:'',stars:'',mourning:''};
+const YT=(id,o='')=>`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1${o}`;
+const isPreview=/claude\.ai|claudeusercontent|anthropic/.test(location.hostname);
+const noteEl=document.getElementById('note');let noteT;function note(t){noteEl.textContent=t;noteEl.classList.add('on');clearTimeout(noteT);noteT=setTimeout(()=>noteEl.classList.remove('on'),3200);}
+function freeze(on){controls.enabled=!on;controls.autoRotate=!on&&!reduce;document.getElementById('modes').style.display=on?'none':'';}
+/* --- VIDEO: TV 한 대로 확대 --- */
+const tvui=document.getElementById('tvui'),tvframe=document.getElementById('tvframe'),reel=document.getElementById('reel');
+const VM={on:false,screen:null,cur:-1};
+function findScreen(){const g=hot.find(h=>h.userData.k==='video');let best=null,bs=0;g.traverse(o=>{if(o.isMesh&&tvScreens.includes(o.material)){const p=o.getWorldPosition(V(0,0,0)),sc=o.getWorldScale(V(0,0,0)).x;if(p.y<island.position.y+1.2&&sc>bs){bs=sc;best=o;}}});return best;}
+function buildReel(){reel.innerHTML='';MVS.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','listitem');b.style.backgroundImage=`url(https://i.ytimg.com/vi/${m.id}/hqdefault.jpg)`;b.innerHTML=`<span>${m.t}</span>`;b.dataset.i=i;b.setAttribute('aria-pressed','false');reel.appendChild(b);});
+ const a=document.createElement('div');a.className='add';a.style.cssText='flex:0 0 auto;width:clamp(150px,18vw,230px);aspect-ratio:16/10;border:4px dashed var(--ink);display:flex;align-items:center;justify-content:center';a.textContent='뮤직비디오 추가 예정';reel.appendChild(a);}
+buildReel();
+{let dx=null,sl=0,moved=0;reel.addEventListener('pointerdown',e=>{dx=e.clientX;sl=reel.scrollLeft;moved=0;});
+ addEventListener('pointermove',e=>{if(dx===null)return;const d=e.clientX-dx;if(Math.abs(d)>4){moved=1;reel.classList.add('drag');}reel.scrollLeft=sl-d;});
+ addEventListener('pointerup',()=>{dx=null;setTimeout(()=>reel.classList.remove('drag'),0);});
+ reel.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||moved)return;playMV(+b.dataset.i,true);},true);}
+function playMV(i,full){const m=MVS[i];VM.cur=i;[...reel.querySelectorAll('button[data-i]')].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+ tvframe.querySelectorAll('iframe,.ph').forEach(n=>n.remove());const f=document.createElement('iframe');f.src=YT(m.id);f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=m.t;tvframe.prepend(f);tvframe.classList.add('playing');
+ BG.target=0;if(isPreview)note('미리보기 창에서는 유튜브가 막혀 있어요. GitHub Pages 주소에서 재생돼요.');
+ if(full&&tvframe.requestFullscreen)tvframe.requestFullscreen().catch(()=>{});}
+tvframe.querySelector('.fs').addEventListener('click',()=>tvframe.requestFullscreen&&tvframe.requestFullscreen().catch(()=>{}));
+tvframe.addEventListener('click',e=>{if(e.target.closest('.ph')&&MVS.length)playMV(0,true);});
+function phReset(){tvframe.querySelectorAll('iframe').forEach(n=>n.remove());tvframe.classList.remove('playing');if(!tvframe.querySelector('.ph')){const d=document.createElement('div');d.className='ph';d.innerHTML='<b>▶</b><span>아래에서 뮤직비디오를 골라 주세요</span>';tvframe.prepend(d);}
+ if(MVS[0])tvframe.querySelector('.ph').style.backgroundImage=`linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),url(https://i.ytimg.com/vi/${MVS[0].id}/hqdefault.jpg)`;}
+function videoMode(){VM.on=true;VM.screen=findScreen();freeze(true);phReset();tvframe.style.display='none';
+ const sc=VM.screen,c=sc.getWorldPosition(V(0,0,0)),n=V(0,0,1).applyQuaternion(sc.getWorldQuaternion(new R.Quaternion())).normalize(),h=.64*sc.getWorldScale(V(0,0,0)).y;
+ const d=h/.5/(2*Math.tan(camera.fov*Math.PI/360));const tgt=c.clone().add(V(0,-h*.32,0));flyTo(tgt.clone().addScaledVector(n,d),tgt);
+ tvui.classList.add('on');setTimeout(()=>{if(VM.on)tvframe.style.display='';},950);}
+function placeTV(){if(!VM.on||!VM.screen||document.fullscreenElement===tvframe)return;const sc=VM.screen;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ [[-.445,-.335],[.445,-.335],[-.445,.335],[.445,.335]].forEach(([a,b])=>{const v=sc.localToWorld(V(a,b,0)).project(camera);const X=(v.x+1)/2*innerWidth,Y=(1-v.y)/2*innerHeight;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y);});
+ Object.assign(tvframe.style,{left:x0+'px',top:y0+'px',width:(x1-x0)+'px',height:(y1-y0)+'px'});}
+function exitVideo(){VM.on=false;tvui.classList.remove('on');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});phReset();BG.target=1;freeze(false);flyTo(HOME.clone(),new R.Vector3(0,.8,0));}
+/* --- ALBUM: CD 정면 --- */
+const albumui=document.getElementById('albumui'),playbtn=document.getElementById('playbtn'),mini=document.getElementById('mini'),atitle=document.getElementById('albumtitle');
+const AM={on:false,face:0,playing:false};
+function setAlbum(i){coverI=(i+COVERS.length)%COVERS.length;if(coverTex[coverI]){cdFace.map=coverTex[coverI];cdFace.needsUpdate=true;}
+ const [f,t]=COVERS[coverI];atitle.innerHTML=`${t}<small>${coverI+1} / ${COVERS.length}</small>`;cd.rotation.y=AM.face+2.6;
+ if(AM.playing)playAlbum();}
+function stopAlbum(){AM.playing=false;mini.classList.remove('on');mini.querySelectorAll('iframe').forEach(n=>n.remove());playbtn.textContent='▶';playbtn.setAttribute('aria-label','재생');}
+function playAlbum(){const [f,t]=COVERS[coverI],id=ALBUM_YT[f];mini.querySelectorAll('iframe').forEach(n=>n.remove());
+ if(!id){stopAlbum();note(`‘${t}’ 음원 링크는 아직 준비 중이에요`);return;}
+ const fr=document.createElement('iframe');fr.src=YT(id);fr.allow='autoplay; encrypted-media';fr.title=t;mini.appendChild(fr);mini.classList.add('on');AM.playing=true;playbtn.textContent='❚❚';playbtn.setAttribute('aria-label','정지');
+ if(isPreview)note('미리보기 창에서는 유튜브가 막혀 있어요. GitHub Pages 주소에서 재생돼요.');}
+playbtn.addEventListener('click',()=>AM.playing?stopAlbum():playAlbum());
+albumui.querySelector('.arr.l').addEventListener('click',()=>setAlbum(coverI-1));
+albumui.querySelector('.arr.r').addEventListener('click',()=>setAlbum(coverI+1));
+function albumMode(){AM.on=true;freeze(true);BG.target=0;const c=cd.getWorldPosition(V(0,0,0)).setY(island.position.y+5);const dir=camera.position.clone().sub(c).setY(0).normalize();
+ AM.face=Math.atan2(dir.x,dir.z);cd.rotation.y=((cd.rotation.y%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
+ flyTo(c.clone().addScaledVector(dir,5.4),c);albumui.classList.add('on');setAlbum(coverI);}
+function exitAlbum(){AM.on=false;albumui.classList.remove('on');stopAlbum();BG.target=1;freeze(false);flyTo(HOME.clone(),new R.Vector3(0,.8,0));}
+document.querySelectorAll('.ov [data-x]').forEach(b=>b.addEventListener('click',()=>VM.on?exitVideo():exitAlbum()));
+addEventListener('keydown',e=>{if(e.key!=='Escape'||document.fullscreenElement)return;if(VM.on)exitVideo();else if(AM.on)exitAlbum();});
 function close(){panel.classList.remove('open');isOpen=false;offset();controls.autoRotate=!reduce;
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed','false'));flyTo(HOME.clone(),new R.Vector3(0,.8,0));}
 document.querySelector('.close').addEventListener('click',close);
@@ -845,10 +1032,10 @@ const ro=new ResizeObserver(size);ro.observe(stage);size();
 const ease=t=>1-Math.pow(1-t,3);let f=0,lastSwap=0;
 function loop(now){const t=now/1000;f++;
  if(tween){const k=Math.min(1,(now-tween.s)/tween.d),e=ease(k);camera.position.lerpVectors(tween.p0,tween.p1,e);controls.target.lerpVectors(tween.t0,tween.t1,e);if(k>=1)tween=null;}
- if(t-lastSwap>3&&coverTex.length){lastSwap=t;let n=coverI;for(let j=0;j<COVERS.length;j++){n=(n+1)%COVERS.length;if(coverTex[n])break;}coverI=n;cdFace.map=coverTex[n];cdFace.needsUpdate=true;}
+ if(!AM.on&&t-lastSwap>3&&coverTex.length){lastSwap=t;let n=coverI;for(let j=0;j<COVERS.length;j++){n=(n+1)%COVERS.length;if(coverTex[n])break;}coverI=n;cdFace.map=coverTex[n];cdFace.needsUpdate=true;}
  const dt=Math.min(.05,t-(loop.lt||t));loop.lt=t;
  if(!reduce){
-  animKids(t);cd.rotation.y=t*1.1;cd.position.y=4.2+Math.sin(t*1.5)*.25;island.position.y=Math.sin(t*.6)*.15;
+  animKids(t);if(AM.on){let d=AM.face-cd.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));cd.rotation.y+=d*Math.min(1,dt*7);cd.position.y+=(5-cd.position.y)*Math.min(1,dt*5);}else{cd.rotation.y=t*1.1;cd.position.y=5+Math.sin(t*1.5)*.25;}island.position.y=Math.sin(t*.6)*.15;
   bubbles.forEach(b=>{const u=b.userData;if(u.popT){const k=(t-u.popT)/.12;if(k<1){b.scale.setScalar(1+k*.6);}else{b.visible=false;if(t-u.popT>4){u.popT=0;b.visible=true;b.scale.setScalar(.01);u.y0=-(t*u.sp)%16+16;u.grow=t;}}}
    else if(u.grow){const k=Math.min(1,(t-u.grow)/1.2);b.scale.setScalar(Math.max(.01,k));if(k>=1)u.grow=0;}});
   drops.forEach(d=>{if(!d.visible)return;const u=d.userData,k=t-u.t;d.position.addScaledVector(u.v,dt);u.v.y-=4*dt;d.material.opacity=Math.max(0,.9-k*2.2);if(k>.45)d.visible=false;});
@@ -857,7 +1044,7 @@ function loop(now){const t=now/1000;f++;
   if(f%2===0){const p=seaGeo.attributes.position.array;for(let i=0;i<p.length;i+=3){const x=seaBase[i],z=seaBase[i+2];p[i+1]=Math.sin(x*.22+t*1.2)*.45+Math.cos(z*.27+t)*.35;}
    seaGeo.attributes.position.needsUpdate=true;seaGeo.computeVertexNormals();}
  } else bubbles.forEach(b=>{const u=b.userData;b.position.set(Math.cos(u.a)*u.d,u.y0,Math.sin(u.a)*u.d);});
- dayNight(t,dt);
+ dayNight(t,dt);placeTV();{const z=VM.on||AM.on||isOpen;controls.minDistance=z?1:10;controls.maxPolarAngle=z?Math.PI*.6:Math.PI*.48;const tp=document.getElementById('tip');if(tp&&(VM.on||AM.on))tp.style.display='none';}
  controls.update();
  renderer.setRenderTarget(rt);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(postScene,postCam);
  requestAnimationFrame(loop);}
