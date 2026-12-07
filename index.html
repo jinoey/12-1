@@ -1051,17 +1051,17 @@ const tvui=document.getElementById('tvui'),tvframe=document.getElementById('tvfr
 const VM={on:false,screen:null,cur:-1};
 /* --- SHOP: 자판기 확대 + MD 리스트 --- */
 const MD=[
- {f:'cap',n:'[SIMILE LAND x Hatchingroom] Symbol Cap',p:48000},
- {f:'keyring',n:'[SIMILE LAND x Hatchingroom] Keyring',p:24000},
- {f:'cheolsu-lp',n:'[Cheol-su] Vinyl',p:49000},
- {f:'younghee-lp',n:'[Young-hee] Vinyl',p:49000},
- {f:'slogan',n:'SIMILE LAND Slogan',p:15000},
  {f:'younghee-cd',n:'[Young-hee] CD',p:15000},
- {f:'cheolsu-cd',n:'[Cheol-su] CD',p:14900}];
+ {f:'cheolsu-cd',n:'[Cheol-su] CD',p:14900},
+ {f:'younghee-lp',n:'[Young-hee] Vinyl',p:49000},
+ {f:'cheolsu-lp',n:'[Cheol-su] Vinyl',p:49000},
+ {f:'slogan',n:'SIMILE LAND Slogan',p:15000},
+ {f:'keyring',n:'[SIMILE LAND x Hatchingroom] Keyring',p:24000},
+ {f:'cap',n:'[SIMILE LAND x Hatchingroom] Symbol Cap',p:48000}];
 const SM={on:false};
 const shopui=document.getElementById('shopui'),mdwin=document.getElementById('mdwin'),mdlist=document.getElementById('mdlist');
 {const won=n=>'₩'+n.toLocaleString('ko-KR'),cell=i=>`<button type="button" data-i="${i}" aria-label="${MD[i].n}"><img src="md/${MD[i].f}.png" alt=""><b>${i+1}</b></button>`;
- mdwin.innerHTML=`<div class="row r2">${cell(5)}${cell(6)}</div><div class="row r2">${cell(3)}${cell(2)}</div><div class="row r3">${cell(4)}${cell(1)}${cell(0)}</div>`;
+ mdwin.innerHTML=`<div class="row r2">${cell(0)}${cell(1)}</div><div class="row r2">${cell(2)}${cell(3)}</div><div class="row r3">${cell(4)}${cell(5)}${cell(6)}</div>`;
  mdlist.querySelector('ol').innerHTML=MD.map((m,i)=>`<li data-i="${i}" tabindex="0"><i>${i+1}</i><div>${m.n}</div><span>${won(m.p)}</span></li>`).join('');
  const pickMD=i=>{SFX.click();shopui.querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));};
  shopui.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)pickMD(+t.dataset.i);});
