@@ -521,7 +521,7 @@ const V=(x,y,z)=>new R.Vector3(x,y,z);
  g.add(at(mesh(new R.CylinderGeometry(.2,.24,.12,16),grey),-1.4,.06,-.9));
  const arm=at(cyl(.09,4.6,yel,14),.9,4.2,-.9);arm.rotation.z=Math.PI/2;g.add(arm);
  const brace=at(cyl(.05,1.8,yel,10),-.75,3.6,-.9);brace.rotation.z=-Math.PI/4;g.add(brace);
- g.add(at(mesh(new R.PlaneGeometry(2.4,.38),M(0xffffff,T.sign)),.9,3.85,-.88));
+ {const pm=M(0xd9a91a),bk=M(0xe8b820);g.add(at(mesh(new R.BoxGeometry(2.4,.38,.05),[pm,pm,pm,pm,M(0xffffff,T.sign),bk]),.9,3.85,-.905));}
  {const c=new R.Group();c.add(mesh(new R.BoxGeometry(.45,.28,.3,2,2,2),P(0xd8d8d8)));
   const hood=at(mesh(new R.BoxGeometry(.5,.04,.36),P(0xbdbdbd)),0,.16,.03);c.add(hood);
   const lens=at(cyl(.08,.08,P(0x222222),16),0,0,.18);lens.rotation.x=Math.PI/2;c.add(lens);
