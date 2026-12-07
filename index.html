@@ -1185,13 +1185,25 @@ const ROOM=new R.Group();ROOM.position.copy(RM.c);ROOM.visible=false;scene.add(R
  {const g=new R.Group();ms(new R.CylinderGeometry(.3,.32,.05,12),blk,0,.03,0,g);ms(new R.CylinderGeometry(.025,.025,2.2,5),blk,0,1.13,0,g);
   ms(new R.BoxGeometry(.5,.03,.03),blk,0,2.2,0,g);[-1,1].forEach(k=>{const m=new R.Group();ms(new R.CylinderGeometry(.04,.032,.22,8),blk,0,0,0,m);ms(new R.SphereGeometry(.065,8,6),PH(0xc9a24a,80),0,.13,0,m);m.position.set(k*.22,2.3,0);m.rotation.z=-k*.2;g.add(m);});
   PLACE(g,2.3,3.2);reg(g,{t:'mem',i:0},'MIC');}
- {const g=new R.Group(),tr=PH(0x1a1a1a,90);
-  const cup=(big)=>{const t=new R.Group(),k=big?1.2:1;ms(new R.LatheGeometry([V(0,0),V(.2*k,0),V(.2*k,.08),V(.08*k,.12),V(.04*k,.3),V(.05*k,.34),V(.22*k,.42),V(.25*k,.7),V(.24*k,.72),V(0,.72)].map(p=>new R.Vector2(p.x,p.y)),12),tr,0,0,0,t);
-   [-1,1].forEach(s=>{const h=ms(new R.TorusGeometry(.1*k,.02,4,8,Math.PI),tr,s*.25*k,.55*k,0,t);h.rotation.z=s>0?-Math.PI/2:Math.PI/2;});return t;};
-  const tall=(f)=>{const t=new R.Group();ms(new R.BoxGeometry(.28,.12,.2),tr,0,.06,0,t);const sh=new R.Shape();if(f){sh.moveTo(-.1,0);sh.lineTo(.12,0);sh.lineTo(.18,.6);sh.lineTo(-.04,.7);}else{sh.moveTo(-.08,0);sh.lineTo(.08,0);sh.lineTo(.16,.35);sh.lineTo(.08,.7);sh.lineTo(-.08,.7);sh.lineTo(-.16,.35);}sh.closePath();
-   ms(new R.ExtrudeGeometry(sh,{depth:.08,bevelEnabled:false}),tr,0,.12,-.04,t);return t;};
-  [[w(100),[cup(0),cup(1)]],[w(175),[tall(1),tall(0)]],[w(253),[cup(1),tall(0)]]].forEach(([y,ts])=>{ms(new R.BoxGeometry(2.2,.08,.45),wood,0,y-.04,.22,g);[-.6,.55].forEach(x=>ms(new R.BoxGeometry(.06,.25,.06),wood,x,y-.2,.05,g));ts.forEach((t,i)=>{t.position.set(i?.45:-.4,y,.22);g.add(t);});});
-  at2(g,Rw,u(265),.02);reg(g,{t:'award'},'상장 · 트로피');}
+ // 트로피 선반: 배치안(1758×1066)을 벽 좌표로 옮김. 트로피마다 수상 정보
+ {const tr=PH(0x161616,45),k=.00228,X=p=>-4.31+p*k,Y=p=>4.5-(p-433)*k,LV=(pts,seg=12)=>new R.LatheGeometry(pts.map(([a,b])=>new R.Vector2(a,b)),seg);
+  const shelf=(x0,x1,py)=>{const g=new R.Group(),wd=(x1-x0)*k;ms(new R.BoxGeometry(wd,.07,.42),trim,0,-.035,.21,g);[-.38,.38].forEach(f=>{const b=ms(new R.BoxGeometry(.05,.2,.05),trim,f*wd,-.15,.06,g);});at2(g,Rw,X((x0+x1)/2),0,Y(py));};
+  shelf(60,763,537);shelf(875,1579,433);shelf(798,1502,960);
+  const base=(t,w1,h1,w2,h2)=>{ms(new R.BoxGeometry(w1,h1,w1*.7),tr,0,h1/2,0,t);ms(new R.BoxGeometry(w2,h2,w2*.7),tr,0,h1+h2/2,0,t);return h1+h2;};
+  const handle=(t,y,r,x,big)=>[-1,1].forEach(sg=>{const h=ms(new R.TorusGeometry(r,big?.022:.018,4,10,Math.PI*1.15),tr,sg*x,y,0,t);h.rotation.z=sg>0?-Math.PI/2-.2:Math.PI/2+.2;});
+  const T={
+   slant:()=>{const t=new R.Group(),b=base(t,.32,.1,.22,.04),sh=new R.Shape();sh.moveTo(-.05,0);sh.lineTo(.05,0);sh.lineTo(.15,.58);sh.lineTo(-.15,.47);sh.closePath();ms(new R.ExtrudeGeometry(sh,{depth:.09,bevelEnabled:false}),tr,0,b,-.045,t);return t;},
+   hex:()=>{const t=new R.Group(),b=base(t,.3,.12,.2,.05);ms(LV([[0,0],[.07,0],[.03,.12],[.17,.44],[.11,.58],[0,.58]],6),tr,0,b,0,t);return t;},
+   plate:()=>{const t=new R.Group();ms(new R.BoxGeometry(.34,.06,.26),tr,0,.03,0,t);ms(new R.BoxGeometry(.28,.2,.22),tr,0,.16,0,t);ms(new R.BoxGeometry(.13,.07,.01),PH(0xc9a24a,80),0,.16,.115,t);
+    ms(LV([[.08,0],[.04,.05],[.03,.18],[.06,.24],[.02,.27],[.13,.34],[.15,.5],[0,.5]]),tr,0,.26,0,t);handle(t,.66,.07,.16);return t;},
+   big:()=>{const t=new R.Group(),b=base(t,.36,.08,.26,.06);ms(LV([[.1,0],[.05,.06],[.04,.18],[.08,.25],[.03,.27],[.2,.38],[.24,.62],[0,.62]]),tr,0,b,0,t);handle(t,b+.48,.12,.24,1);return t;},
+   cup:()=>{const t=new R.Group(),b=base(t,.34,.04,.28,.1);ms(LV([[.07,0],[.04,.06],[.03,.13],[.08,.2],[.2,.28],[.21,.46],[0,.46]]),tr,0,b,0,t);handle(t,b+.36,.09,.2,1);return t;}};
+  RM.AW=[['2024년 06월 02일','뮤니브 콘서트 [기억의 습작]','1위'],['2024년 08월 24일','인디오텀 In-die-autumn [루키부스]','Top 6'],['2024년 10월 05일','부산 국제 록 페스티벌 [루키즈 온 더 부락]','2위'],['2024년 10월 12일','경기 인디 뮤직 페스티벌 [인디스땅스]','1위'],['2025년 05월 13일','MUSE ON 뮤즈온','최종 선정'],['2025년 06월 28일','인천 펜타포트 락 페스티벌','슈퍼루키 동상'],['2025년 07월 18일','KT&G 상상마당 밴드 디스커버리','1위']];
+  [['slant',250,537,0],['hex',565,537,1],['plate',1085,433,2],['big',1425,433,3],['cup',985,960,5],['hex',1290,960,6]].forEach(([f,px,py,a])=>{const t=T[f]();at2(t,Rw,X(px),.22,Y(py));reg(t,{t:'award',i:a},RM.AW[a][1]+' · '+RM.AW[a][2]);});
+  // MUSE ON은 상장(액자)으로
+  {const c=new R.Group(),pt=ctex(256,184,(x,W,Hh)=>{x.fillStyle='#f6efd8';x.fillRect(0,0,W,Hh);x.strokeStyle='#b8943a';x.lineWidth=6;x.strokeRect(10,10,W-20,Hh-20);x.lineWidth=1.5;x.strokeRect(20,20,W-40,Hh-40);
+    x.fillStyle='#2a2218';x.textAlign='center';x.font='bold 34px serif';x.fillText('상  장',W/2,64);x.font='bold 20px serif';x.fillText('MUSE ON',W/2,104);x.font='16px serif';x.fillText('최종 선정 · 심아일랜드',W/2,132);x.font='12px serif';x.fillText('2025. 05. 13',W/2,158);});
+   ms(new R.BoxGeometry(.98,.74,.05),PH(0x5a3a22,40),0,0,0,c);ms(new R.PlaneGeometry(.86,.62),M(0xffffff,pt),0,0,.03,c);at2(c,Rw,X(410),.04,Y(820));reg(c,{t:'award',i:4},'MUSE ON · 최종 선정');}}
  {const g=new R.Group();ms(new R.BoxGeometry(4.3,.12,1.1),wood,0,1.25,0,g);[[-1.8,-.4],[1.8,-.4],[-1.8,.4],[1.8,.4]].forEach(([a,b])=>ms(new R.BoxGeometry(.14,1.25,.14),wood,a,.62,b,g));
   [[0x22b3b8,0,-.05],[0x2a2a2a,.06,.08],[0xf2c230,-.08,-.02],[0xff6fb0,.05,.05],[0x7ac84a,-.02,0]].forEach(([c,dx,r],i)=>{const b=ms(new R.BoxGeometry(1.05-i*.04,.13,.6),M(c),-.95+dx,1.38+(4-i)*.135,0,g);b.rotation.y=r;});
   at2(g,Rw,u(485),.65);}
@@ -1200,8 +1212,8 @@ const ROOM=new R.Group();ROOM.position.copy(RM.c);ROOM.visible=false;scene.add(R
   const pts=[];for(let i=0;i<=160;i++){const t=i/160;pts.push(V(.5+t*.3+Math.cos(t*Math.PI*24)*.04,.35-t*.3,-.1+Math.sin(t*Math.PI*24)*.04));}ms(new R.TubeGeometry(new R.CatmullRomCurve3(pts),300,.012,4),dr,0,0,0,ph);
   at2(ph,Rw,u(535),.65,1.31);ph.rotation.y=-.2;reg(ph,{t:'phone'},'CONTACT');}
  // ===== 뒤 벽 =====
- paper(B,'p1',u(55),w(75)-1.1,1.03,1.46,-.02);paper(B,'p2',u(125),w(56)-1.1,1.3,1.1,.02);paper(B,'p3',u(136),w(125)-1.1,1.65,1.13,-.01);paper(B,'p4',u(43),w(168)-1.1,1.13,1.63,.02);
- paper(B,'b1',u(575),w(73),3.1,.93,.02);paper(B,'b2',u(575),w(123),3.1,.82,-.01);paper(B,'b3',u(575),w(171),3.1,.89,.01);
+ paper(B,'p1',u(125),w(75)-1.1,1.03,1.46,-.02);paper(B,'p2',u(195),w(56)-1.1,1.3,1.1,.02);paper(B,'p3',u(206),w(125)-1.1,1.65,1.13,-.01);paper(B,'p4',u(113),w(168)-1.1,1.13,1.63,.02);
+ paper(B,'bn1',u(570),w(100),3.3,.645,.015);paper(B,'bn2',u(570),w(152),3.3,.645,-.01);
  {const g=new R.Group(),sil=PH(0xb8bcc4,70),dk=M(0x2a2a30);
   const keys=tex(256,32,(x,ww,hh)=>{x.fillStyle='#ece6d6';x.fillRect(0,0,ww,hh);x.fillStyle='#555';const n=40;for(let i=0;i<=n;i++)x.fillRect(i*ww/n,0,1,hh);x.fillStyle='#151515';for(let i=0;i<n;i++)if([0,1,3,4,5].includes(i%7))x.fillRect((i+1)*ww/n-3,0,6,hh*.6);});
   const kb=(y,wd,c)=>{const k=new R.Group();ms(new R.BoxGeometry(wd,.16,.55),c,0,0,0,k);ms(new R.PlaneGeometry(wd*.9,.28),M(0xffffff,keys),0,.085,.07,k).rotation.x=-Math.PI/2;ms(new R.BoxGeometry(wd,.12,.12),c,0,.12,-.2,k);k.position.y=y;g.add(k);};
@@ -1219,12 +1231,34 @@ const ROOM=new R.Group();ROOM.position.copy(RM.c);ROOM.visible=false;scene.add(R
   const d=ms(new R.CylinderGeometry(.66,.66,.03,24),[blk,M(0xffffff,t),M(0xffffff,t)],0,0,0,v);d.rotation.x=Math.PI/2;return v;};
  at2(vinyl('#2f8ad8'),L,u(68),.05,w(133));at2(vinyl('#2fa84a'),L,u(127),.05,w(72));
  paper(L,'collage',u(312),w(125),4.8,2.4,0);
+ const FRET=tex(16,256,(x,W,Hh)=>{x.fillStyle='#3a2418';x.fillRect(0,0,W,Hh);x.fillStyle='#cfcfcf';let y=6,d=22;for(let i=0;i<16;i++){x.fillRect(0,Hh-y,W,1);if([2,4,6,8,11,14].includes(i)){x.fillStyle='#f2ead8';x.fillRect(W/2-2,Hh-y+d/2-2,4,4);x.fillStyle='#cfcfcf';}y+=d;d*=.94;}}),STR=new R.LineBasicMaterial({color:0xe8e8e8,transparent:true,opacity:.9});
  const axe=(top,edge,len,bass,sc=1)=>{const g=new R.Group(),sh=new R.Shape(),s=(bass?1.12:1)*sc;
   sh.moveTo(0,-.42*s);sh.bezierCurveTo(.38*s,-.46*s,.42*s,-.1*s,.24*s,.02*s);sh.bezierCurveTo(.36*s,.2*s,.3*s,.4*s,.12*s,.34*s);sh.lineTo(-.12*s,.34*s);sh.bezierCurveTo(-.36*s,.46*s,-.42*s,.18*s,-.24*s,.02*s);sh.bezierCurveTo(-.44*s,-.12*s,-.38*s,-.46*s,0,-.42*s);
   const bt=tex(64,64,(x,ww,hh)=>{const gr=x.createRadialGradient(32,40,4,32,36,40);gr.addColorStop(0,top);gr.addColorStop(1,edge);x.fillStyle=gr;x.fillRect(0,0,ww,hh);});bt.repeat.set(1.2,1.2);bt.offset.set(.5,.5);
   ms(new R.ExtrudeGeometry(sh,{depth:.08*sc,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:1,curveSegments:6}),snap(new R.MeshPhongMaterial({map:bt,shininess:80,specular:0x777777,flatShading:true})),0,0,-.04,g);
-  ms(new R.BoxGeometry(.18*s,.24*s,.03),bass?blk:cream,0,-.1*s,.06*sc,g);
-  ms(new R.BoxGeometry(.08*sc,len,.05*sc),wood,0,.34*s+len/2,0,g);ms(new R.BoxGeometry(.15*sc,.26*sc,.05),blk,0,.34*s+len+.13*sc,0,g);return g;};
+  const fz=.082*sc-.018,n0=.34*s,nT=n0+len,ns=bass?4:6;
+  // 픽가드 (곡선)
+  {const p=new R.Shape();p.moveTo(-.06*s,.3*s);p.bezierCurveTo(-.3*s,.32*s,-.32*s,-.05*s,-.2*s,-.22*s);p.bezierCurveTo(-.1*s,-.34*s,.12*s,-.36*s,.2*s,-.24*s);p.lineTo(.08*s,-.05*s);p.lineTo(.06*s,.3*s);p.closePath();
+   ms(new R.ShapeGeometry(p,4),bass?M(0x1c1c1c):cream,0,0,fz-.004,g);}
+  // 넥 + 지판(프렛·인레이)
+  ms(new R.BoxGeometry(.08*sc,len,.05*sc),wood,0,n0+len/2,0,g);
+  ms(new R.BoxGeometry(.075*sc,len+.08*s,.014*sc),M(0xffffff,FRET),0,n0+len/2-.04*s,.031*sc,g);
+  ms(new R.BoxGeometry(.08*sc,.015*sc,.02*sc),cream,0,nT,.035*sc,g);
+  // 헤드 + 튜닝 페그
+  ms(new R.BoxGeometry(.15*sc,.28*sc,.04*sc),blk,0,nT+.14*sc,0,g);
+  for(let i=0;i<ns;i++){const sd=i<ns/2?-1:1,j=i%(ns/2);const pg=ms(new R.CylinderGeometry(.018*sc,.018*sc,.07*sc,5),chrome,sd*.105*sc,nT+.07*sc+j*.075*sc,0,g);pg.rotation.z=Math.PI/2;
+   ms(new R.BoxGeometry(.03*sc,.045*sc,.012*sc),chrome,sd*.15*sc,nT+.07*sc+j*.075*sc,0,g);}
+  // 픽업
+  (bass?[[-.02*s,.2*s]]:[[.12*s,.2*s],[-.04*s,.2*s]]).forEach(([y,wd])=>{ms(new R.BoxGeometry(wd,.05*s,.02*sc),blk,0,y,fz+.006,g);for(let i=0;i<ns;i++)ms(new R.BoxGeometry(.012*s,.012*s,.006),chrome,(i-(ns-1)/2)*.026*s,y,fz+.018,g);});
+  // 브리지
+  ms(new R.BoxGeometry(.2*s,.05*s,.025*sc),chrome,0,-.24*s,fz+.008,g);
+  // 노브 + 잭 + 스위치
+  [[.2,-.18],[.27,-.28],[.15,-.32]].slice(0,bass?2:3).forEach(([x,y])=>{const kn=ms(new R.CylinderGeometry(.028*s,.032*s,.035*sc,8),bass?chrome:M(0xe8d8a8),x*s,y*s,fz+.012,g);kn.rotation.x=Math.PI/2;});
+  if(!bass){const sw=ms(new R.CylinderGeometry(.006*s,.006*s,.06*s,4),chrome,-.2*s,.18*s,fz+.02,g);sw.rotation.x=1.2;}
+  // 줄 (1px 라인)
+  {const pts=[];for(let i=0;i<ns;i++){const t=(i-(ns-1)/2)/((ns-1)/2);pts.push(t*.07*s,-.24*s,fz+.025, t*.03*sc,nT,.042*sc, t*.03*sc,nT,.042*sc, t*.05*sc,nT+.08*sc,.03*sc);}
+   const sg=new R.BufferGeometry();sg.setAttribute('position',new R.Float32BufferAttribute(pts,3));const ln=new R.LineSegments(sg,STR);ln.raycast=()=>{};g.add(ln);}
+  return g;};
  {const g=new R.Group(),b=axe('#e8d0a0','#c8a26a',1.25,true,1.15);b.position.y=1.1;b.rotation.x=-.15;g.add(b);
   [-1,1].forEach(k=>{const l=ms(new R.CylinderGeometry(.02,.02,.7,4),blk,k*.22,.3,.16,g);l.rotation.z=k*.3;l.rotation.x=-.2;});ms(new R.CylinderGeometry(.02,.02,.9,4),blk,0,.45,-.2,g).rotation.x=.35;
   PLACE(g,-1.2,3.6);reg(g,{t:'mem',i:3},'BASS');}
@@ -1237,8 +1271,8 @@ const ROOM=new R.Group();ROOM.position.copy(RM.c);ROOM.visible=false;scene.add(R
   at2(g,L,u(95),.75);}
  {const g=new R.Group(),b=axe('#f0b040','#5a1a08',.95,false,1.05);b.position.y=1.0;b.rotation.x=-.15;g.add(b);[-1,1].forEach(k=>{const l=ms(new R.CylinderGeometry(.02,.02,.7,4),blk,k*.22,.3,.16,g);l.rotation.z=k*.3;l.rotation.x=-.2;});ms(new R.CylinderGeometry(.02,.02,.9,4),blk,0,.45,-.2,g).rotation.x=.35;
   PLACE(g,-2.3,3.3);reg(g,{t:'mem',i:2},'GUITAR');}
- RM.MEM=[['심아일','보컬 · 세컨기타 · 작곡',0xd9263a,'sisisi._._.m','MIC'],['Laffa','건반',0x8b4fc8,'laffa_jeong','KEYS'],['손세원','리드기타',0x2f9a5a,'sewont_to_rock','GUITAR'],['장수원','베이스',0x2f6bff,'j._.mars','BASS'],['김경훈','드럼',0xe7b43a,'_hoonie.forlife_','DRUMS']];
- RM.AW=[['2024 부산 국제 록 페스티벌','루키즈 온 더 부락 2위'],['2024 경기 인디 뮤직 페스티벌','인디스땅스 1위'],['2025 인천 펜타포트 락 페스티벌','슈퍼루키 동상'],['KT&G 상상마당','밴드 디스커버리 1위']];}
+ RM.MEM=[['심아일','보컬 · 세컨기타 · 작곡',0xd9263a,'sisisi._._.m','MIC'],['Laffa','건반',0x8b4fc8,'laffa_jeong','KEYS'],['손세원','리드기타',0x2f9a5a,'sewont_to_rock','GUITAR'],['장수원','베이스',0x2f6bff,'j._.mars','BASS'],['김경훈','드럼',0xe7b43a,'_hoonie.forlife_','DRUMS']];}
+
 function danceRoom(t){if(RM.win){const n=Math.max(0,Math.min(1,((DN.P||0)-.6)/.35));RM.win.bg.material.color.copy(scene.background);RM.win.cl.material.opacity=1-n;RM.win.mn.material.opacity=n;RM.win.st.material.opacity=n;RM.win.cl.position.x=(RM.win.cl.userData.x0??(RM.win.cl.userData.x0=RM.win.cl.position.x))+Math.sin(t*.05)*.4;}
  RM.items.forEach(o=>{const s=o.userData.hov?1.04:1;o.scale.x+=(s-o.scale.x)*.2;o.scale.y=o.scale.z=o.scale.x;});}
 const roomui=document.getElementById('roomui'),rcard=document.getElementById('rcard'),fade=document.getElementById('fade');
@@ -1252,7 +1286,7 @@ renderer.domElement.addEventListener('pointermove',e=>{if(!RM.on)return;const o=
 renderer.domElement.addEventListener('pointerup',e=>{if(!RM.on||!rdown||Math.hypot(e.clientX-rdown[0],e.clientY-rdown[1])>6)return;const o=roomPick(e);if(!o)return;const k=o.userData.rk;
  if(k.t==='door'){SFX.click();exitRoom();return;}
  if(k.t==='light'){RM.toggleLight();return;}
- if(k.t==='award'){card(`<small>AWARDS</small><h3>수상 내역</h3>`+RM.AW.map(([a,b])=>`<p><b style="min-width:9em">${b}</b><span style="opacity:.7">${a}</span></p>`).join(''));}
+ if(k.t==='award'){const [d,n,r]=RM.AW[k.i];card(`<small>AWARD · ${d}</small><h3>${r}</h3><p>${n}</p>`);}
  else if(k.t==='phone'){card(`<small>CONTACT</small><h3>심아일랜드에게 연락하기</h3><p><span>인스타그램</span><a href="https://www.instagram.com/simile_land/" target="_blank" rel="noopener">@simile_land</a></p><p><span>섭외 문의</span><a href="mailto:simileland@kyte.kr">simileland@kyte.kr</a></p>`);SFX.kid();}
  else{const [n,r,c,ig,inst]=RM.MEM[k.i];card(`<small style="color:#${c.toString(16).padStart(6,'0')}">${inst} ●</small><h3>${n}</h3><p>${r}</p><p><a href="https://www.instagram.com/${ig}/" target="_blank" rel="noopener">@${ig}</a></p>`);}});
 function fadeSwap(fn){fade.classList.add('on');setTimeout(()=>{fn();setTimeout(()=>fade.classList.remove('on'),80);},380);}
