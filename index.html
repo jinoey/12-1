@@ -18,8 +18,8 @@ body{background:var(--sky);color:var(--ink);font:16px/1.6 'Gothic A1','Noto Sans
 #stage{position:fixed;inset:0}
 #stage canvas{display:block;width:100%!important;height:100%!important;image-rendering:pixelated;image-rendering:crisp-edges;cursor:grab}
 header{position:fixed;top:0;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px max(4vw,16px);pointer-events:none;z-index:3}
-.logo{margin:0;pointer-events:auto;display:flex;align-items:flex-end;gap:clamp(8px,1vw,14px);height:clamp(30px,3.8vw,50px)}
-.logo img{display:block;height:100%;width:auto;filter:drop-shadow(3px 3px 0 #e8323a) drop-shadow(1px 1px 0 #111)}
+.logo{margin:0;pointer-events:auto;display:flex;align-items:flex-end;gap:clamp(8px,1vw,14px);height:clamp(26px,3.4vw,46px)}
+.logo img{display:block;height:100%;width:auto;image-rendering:auto}
 nav{display:flex;flex-wrap:wrap;gap:10px;pointer-events:auto}
 .pb{padding:0;border:0;background:none;cursor:pointer;line-height:0;min-height:44px}
 .pb img{height:44px;width:auto;display:block}
@@ -223,7 +223,7 @@ li.now .eq{visibility:visible}
 <audio id="kids2" src="snd/kids2.mp3" loop preload="auto"></audio>
 <div id="stage" aria-label="심아일랜드 섬. 건물을 누르면 정보가 열립니다"></div>
 <header>
- <h1 class="logo" aria-label="SIMILE LAND"><img src="welcome/simile-logo.png" alt=""><img src="welcome/land-logo.png" alt=""></h1>
+ <h1 class="logo"><img src="welcome/logo-pixel.png" alt="SIMILE LAND"></h1>
  <nav aria-label="섬 메뉴">
   <button class="pb" data-k="info" aria-pressed="false"><img src="btn/info.png" alt="Info"></button>
   <button class="pb" data-k="video" aria-pressed="false"><img src="btn/video.png" alt="Video"></button>
