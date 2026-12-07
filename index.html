@@ -178,12 +178,28 @@ li.now .eq{visibility:visible}
 #fade.on{opacity:1}
 #rcard{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);min-width:min(320px,86vw);max-width:90vw;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:16px 48px 16px 20px;font-family:'Gothic A1',sans-serif;pointer-events:auto;opacity:0;visibility:hidden;transition:.25s}
 #rcard.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
-#rcard small{font:10px 'Press Start 2P',monospace;color:#005eff}
+#rcard small{display:flex;align-items:center;gap:7px;font:800 12px/1.2 'Gothic A1',sans-serif;letter-spacing:.04em;color:#005eff}
+#rcard small i{width:8px;height:8px;border-radius:50%;flex:none}
 #rcard h3{margin:8px 0 6px;font:800 22px/1.25 'Gothic A1',sans-serif}
 #rcard p{margin:4px 0;font:500 14px/1.5 'Gothic A1',sans-serif;display:flex;gap:10px}
 #rcard p span{min-width:64px;opacity:.6}
 #rcard a{color:#005eff;font-weight:700}
-#rcard .rx{position:absolute;right:8px;top:8px;min-height:30px;min-width:30px;padding:0}
+#rcard .rx{position:absolute;z-index:2;right:10px;top:10px;width:30px;height:30px;padding:0;display:grid;place-items:center;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer;line-height:0}
+#rcard .rx:hover{background:var(--ink);color:#fff}
+#rcard .rx svg{display:block}
+#rcard.mem{width:min(460px,92vw);height:300px;padding:0;overflow:hidden}
+#rcard.mem.kim{height:330px}
+#rcard.mem .mt{position:absolute;left:28px;top:28px;max-width:46%}
+#rcard.mem.kim .mt{top:auto;bottom:22px;max-width:70%}
+#rcard.mem h3{font-size:26px;margin:8px 0 10px}
+#rcard.mem p{font-size:13px;margin:2px 0}
+#rcard .mp{position:absolute;pointer-events:none;user-select:none}
+#rcard.sim .mp{right:5%;bottom:4%;height:80%}
+#rcard.laffa .mp{right:4%;bottom:-18%;height:106%}
+#rcard.son .mp{right:3%;top:5%;height:93%}
+#rcard.jang .mp{right:3%;bottom:6%;height:68%}
+#rcard.kim .mp{left:4%;top:3%;width:78%}
+#mdlist h3,#panel h2,.ev time,.cal-nav b{font-family:'Gothic A1',sans-serif!important;font-weight:800}
 #rtip{position:fixed;z-index:5;display:none;pointer-events:none;background:var(--ink);color:#fff;padding:4px 8px;font:700 12px 'Gothic A1',sans-serif}
 #roomui .hint{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:rgba(255,255,255,.85);border:2px solid var(--ink);padding:5px 10px;font:500 12px 'Gothic A1',sans-serif}
 </style>
@@ -236,7 +252,7 @@ li.now .eq{visibility:visible}
  <div id="mdlist"><h3>SHOP</h3><ol></ol></div>
  <button class="px xbtn" type="button" data-x>✕ CLOSE</button>
 </div>
-<div id="roomui" class="ov" aria-label="집 안 · 밴드 소개"><div class="hint">드래그해서 둘러보세요 · 악기, 상장, 전화기를 누르면 정보가 나와요 · EXIT 문으로 나가요</div><div id="rcard" role="dialog"></div><button class="px xbtn" type="button" data-x>✕ CLOSE</button></div>
+<div id="roomui" class="ov" aria-label="집 안 · 밴드 소개"><div id="rcard" role="dialog"></div><button class="px xbtn" type="button" data-x>✕ CLOSE</button></div>
 <div id="rtip"></div><div id="fade"></div>
 <div id="mini"><p>NOW PLAYING</p><div class="bar"><i></i></div></div>
 <div class="note" id="note"></div>
@@ -1207,10 +1223,29 @@ const ROOM=new R.Group();ROOM.position.copy(RM.c);ROOM.visible=false;scene.add(R
  {const g=new R.Group();ms(new R.BoxGeometry(4.3,.12,1.1),wood,0,1.25,0,g);[[-1.8,-.4],[1.8,-.4],[-1.8,.4],[1.8,.4]].forEach(([a,b])=>ms(new R.BoxGeometry(.14,1.25,.14),wood,a,.62,b,g));
   [[0x22b3b8,0,-.05],[0x2a2a2a,.06,.08],[0xf2c230,-.08,-.02],[0xff6fb0,.05,.05],[0x7ac84a,-.02,0]].forEach(([c,dx,r],i)=>{const b=ms(new R.BoxGeometry(1.05-i*.04,.13,.6),M(c),-.95+dx,1.38+(4-i)*.135,0,g);b.rotation.y=r;});
   at2(g,Rw,u(485),.65);}
- {const ph=new R.Group(),rd=PH(0xb3202a,70),dr=PH(0x8a1820,60);ms(rbox(.8,.36,.6,.4,2),rd,0,.18,0,ph);const dial=ms(new R.CylinderGeometry(.2,.2,.05,12),cream,0,.36,.1,ph);dial.rotation.x=-.5;
-  const hs=new R.Group();ms(rbox(.9,.14,.18,.5,1),dr,0,0,0,hs);[-1,1].forEach(s=>ms(rbox(.23,.16,.24,.5,1),dr,s*.38,-.04,0,hs));hs.position.set(0,.47,-.12);ph.add(hs);
-  const pts=[];for(let i=0;i<=160;i++){const t=i/160;pts.push(V(.5+t*.3+Math.cos(t*Math.PI*24)*.04,.35-t*.3,-.1+Math.sin(t*Math.PI*24)*.04));}ms(new R.TubeGeometry(new R.CatmullRomCurve3(pts),300,.012,4),dr,0,0,0,ph);
-  at2(ph,Rw,u(535),.65,1.31);ph.rotation.y=-.2;reg(ph,{t:'phone'},'CONTACT');}
+ {const ph=new R.Group(),rd=PH(0xc0242c,80),dr=PH(0x8e1a22,60),sil=PH(0xd8dade,100),cr=M(0xf1ead6);
+  // 받침 + 몸통 + 윗부분
+  [[-.36,-.26],[.36,-.26],[-.36,.26],[.36,.26]].forEach(([x,z])=>ms(new R.CylinderGeometry(.04,.04,.03,6),blk,x,.015,z,ph));
+  ms(rbox(.88,.09,.68,.3,1),dr,0,.075,0,ph);ms(rbox(.8,.32,.6,.42,2),rd,0,.27,0,ph);ms(rbox(.62,.16,.4,.5,2),rd,0,.45,-.06,ph);
+  // 다이얼 (구멍 10개 + 숫자 + 가운데 라벨 + 손가락 멈춤쇠)
+  const dt=ctex(128,128,(x)=>{x.fillStyle='#c0242c';x.fillRect(0,0,128,128);x.fillStyle='#f3ecd8';x.beginPath();x.arc(64,64,62,0,7);x.fill();x.fillStyle='#c0242c';x.beginPath();x.arc(64,64,60,0,7);x.fill();
+   x.font='bold 11px sans-serif';x.textAlign='center';x.textBaseline='middle';
+   for(let i=0;i<10;i++){const a=-Math.PI*.35-i*Math.PI*.15,hx=64+Math.cos(a)*44,hy=64-Math.sin(a)*44;x.fillStyle='#f3ecd8';x.beginPath();x.arc(hx,hy,10,0,7);x.fill();x.strokeStyle='#7a1016';x.lineWidth=1.5;x.stroke();x.fillStyle='#222';x.fillText(String((i+1)%10),hx,hy+1);}
+   x.fillStyle='#e8e8ea';x.beginPath();x.arc(64,64,24,0,7);x.fill();x.fillStyle='#fbf7ea';x.beginPath();x.arc(64,64,19,0,7);x.fill();x.fillStyle='#b3202a';x.font='bold 8px sans-serif';x.fillText('SIMILE',64,60);x.fillStyle='#333';x.font='7px sans-serif';x.fillText('LAND',64,70);});
+  const dg=new R.Group();ms(new R.CylinderGeometry(.215,.22,.025,20),[sil,cr,sil],0,0,0,dg);ms(new R.CylinderGeometry(.205,.205,.03,20),[rd,M(0xffffff,dt),rd],0,.02,0,dg);
+  ms(new R.CylinderGeometry(.06,.06,.018,12),sil,0,.04,0,dg);const fs=ms(new R.BoxGeometry(.11,.025,.025),sil,.15,.04,.12,dg);fs.rotation.y=-.6;
+  dg.position.set(0,.3,.31);dg.rotation.x=1.2;ph.add(dg);
+  // 수화기 받침(크래들) + 훅 스위치
+  [-1,1].forEach(k=>{ms(new R.BoxGeometry(.1,.14,.14),rd,k*.29,.57,-.06,ph);ms(new R.BoxGeometry(.06,.05,.06),cr,k*.29,.6,.06,ph);});
+  // 수화기: 손잡이 + 귀/입 컵 + 아래 스피커 그릴
+  const hs=new R.Group();ms(rbox(.92,.12,.17,.5,1),rd,0,0,0,hs);
+  [-1,1].forEach(k=>{ms(rbox(.24,.17,.26,.5,1),rd,k*.38,-.04,0,hs);const gr=ms(new R.CylinderGeometry(.09,.09,.012,10),dr,k*.38,-.13,0,hs);for(let i=0;i<6;i++)ms(new R.BoxGeometry(.012,.004,.012),blk,k*.38+Math.cos(i)*.04,-.137,Math.sin(i)*.04,hs);});
+  hs.position.set(0,.71,-.06);ph.add(hs);
+  // 꼬불꼬불 전화선 (수화기 왼쪽 → 몸통 옆) + 뒤쪽 벽선
+  {const pts=[];for(let i=0;i<=200;i++){const t=i/200,cx=-.47-Math.sin(t*Math.PI)*.16,cy=.62-t*.42,cz=-.04+t*.18;pts.push(V(cx+Math.cos(t*Math.PI*30)*.035,cy,cz+Math.sin(t*Math.PI*30)*.035));}
+   ms(new R.TubeGeometry(new R.CatmullRomCurve3(pts),400,.011,4),dr,0,0,0,ph);
+   ms(new R.TubeGeometry(new R.CatmullRomCurve3([V(.2,.12,-.3),V(.35,.04,-.45),V(.7,.02,-.5)]),12,.012,4),blk,0,0,0,ph);}
+  ph.scale.setScalar(1.12);at2(ph,Rw,u(535),.65,1.31);ph.rotation.y=-.2;RM.phone=ph;reg(ph,{t:'phone'},'CONTACT');}
  // ===== 뒤 벽 =====
  paper(B,'p1',u(125),w(75)-1.1,1.03,1.46,-.02);paper(B,'p2',u(195),w(56)-1.1,1.3,1.1,.02);paper(B,'p3',u(206),w(125)-1.1,1.65,1.13,-.01);paper(B,'p4',u(113),w(168)-1.1,1.13,1.63,.02);
  paper(B,'bn1',u(570),w(100),3.3,.645,.015);paper(B,'bn2',u(570),w(152),3.3,.645,-.01);
@@ -1271,28 +1306,33 @@ const ROOM=new R.Group();ROOM.position.copy(RM.c);ROOM.visible=false;scene.add(R
   at2(g,L,u(95),.75);}
  {const g=new R.Group(),b=axe('#f0b040','#5a1a08',.95,false,1.05);b.position.y=1.0;b.rotation.x=-.15;g.add(b);[-1,1].forEach(k=>{const l=ms(new R.CylinderGeometry(.02,.02,.7,4),blk,k*.22,.3,.16,g);l.rotation.z=k*.3;l.rotation.x=-.2;});ms(new R.CylinderGeometry(.02,.02,.9,4),blk,0,.45,-.2,g).rotation.x=.35;
   PLACE(g,-2.3,3.3);reg(g,{t:'mem',i:2},'GUITAR');}
- RM.MEM=[['심아일','보컬 · 세컨기타 · 작곡',0xd9263a,'sisisi._._.m','MIC'],['Laffa','건반',0x8b4fc8,'laffa_jeong','KEYS'],['손세원','리드기타',0x2f9a5a,'sewont_to_rock','GUITAR'],['장수원','베이스',0x2f6bff,'j._.mars','BASS'],['김경훈','드럼',0xe7b43a,'_hoonie.forlife_','DRUMS']];}
+ RM.MEM=[['심아일','보컬, 프로듀싱, 리듬기타',0xd9263a,'sisisi._._.m','VOCAL, PRODUCING','sim'],['Laffa','건반',0x8b4fc8,'laffa_jeong','KEYS','laffa'],['손세원','리드기타',0x2f9a5a,'sewont_to_rock','GUITAR','son'],['장수원','베이스',0x2f6bff,'j._.mars','BASS','jang'],['김경훈','드럼',0xe7b43a,'_hoonie.forlife_','DRUM','kim']];}
 
-function danceRoom(t){if(RM.win){const n=Math.max(0,Math.min(1,((DN.P||0)-.6)/.35));RM.win.bg.material.color.copy(scene.background);RM.win.cl.material.opacity=1-n;RM.win.mn.material.opacity=n;RM.win.st.material.opacity=n;RM.win.cl.position.x=(RM.win.cl.userData.x0??(RM.win.cl.userData.x0=RM.win.cl.position.x))+Math.sin(t*.05)*.4;}
+RM.fovT=78;RM.lookT=null;
+RM.zoomTo=(o,f)=>{const p=new R.Box3().setFromObject(o).getCenter(new R.Vector3());RM.lookT=p.sub(controls.target).normalize();RM.fovT=f;};
+RM.unzoom=()=>{RM.lookT=null;RM.fovT=78;};
+function roomZoom(){if(!RM.on)return;if(Math.abs(camera.fov-RM.fovT)>.05){camera.fov+=(RM.fovT-camera.fov)*.1;camera.updateProjectionMatrix();}
+ if(RM.lookT){const off=camera.position.clone().sub(controls.target),L=off.length(),cur=off.clone().negate().normalize();cur.lerp(RM.lookT,.1).normalize();camera.position.copy(controls.target).addScaledVector(cur,-L);}}
+function danceRoom(t){roomZoom();if(RM.win){const n=Math.max(0,Math.min(1,((DN.P||0)-.6)/.35));RM.win.bg.material.color.copy(scene.background);RM.win.cl.material.opacity=1-n;RM.win.mn.material.opacity=n;RM.win.st.material.opacity=n;RM.win.cl.position.x=(RM.win.cl.userData.x0??(RM.win.cl.userData.x0=RM.win.cl.position.x))+Math.sin(t*.05)*.4;}
  RM.items.forEach(o=>{const s=o.userData.hov?1.04:1;o.scale.x+=(s-o.scale.x)*.2;o.scale.y=o.scale.z=o.scale.x;});}
 const roomui=document.getElementById('roomui'),rcard=document.getElementById('rcard'),fade=document.getElementById('fade');
-function card(h){rcard.innerHTML=h+'<button class="px rx" type="button" aria-label="닫기">✕</button>';rcard.classList.add('on');SFX.open();}
-rcard.addEventListener('click',e=>{if(e.target.closest('.rx'))rcard.classList.remove('on');});
+function card(h,cls=''){rcard.className=cls;rcard.innerHTML=h+'<button class="rx" type="button" aria-label="닫기"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 2L10 10M10 2L2 10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>';void rcard.offsetWidth;rcard.classList.add('on');SFX.open();}
+rcard.addEventListener('click',e=>{if(e.target.closest('.rx')){rcard.classList.remove('on');RM.unzoom();}});
 function roomPick(e){const r=renderer.domElement.getBoundingClientRect();ptr.x=((e.clientX-r.left)/r.width)*2-1;ptr.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(ptr,camera);
  const h=ray.intersectObjects(RM.items,true)[0];if(!h)return null;let o=h.object;while(o&&!o.userData.rk)o=o.parent;return o;}
 let rdown=null;renderer.domElement.addEventListener('pointerdown',e=>{rdown=[e.clientX,e.clientY];});
-renderer.domElement.addEventListener('pointermove',e=>{if(!RM.on)return;const o=roomPick(e);renderer.domElement.style.cursor=o?'pointer':'grab';RM.items.forEach(i=>i.userData.hov=i===o);
+renderer.domElement.addEventListener('pointermove',e=>{if(!RM.on)return;if(e.buttons&&rdown&&Math.hypot(e.clientX-rdown[0],e.clientY-rdown[1])>6&&RM.lookT){RM.unzoom();rcard.classList.remove('on');}const o=roomPick(e);renderer.domElement.style.cursor=o?'pointer':'grab';RM.items.forEach(i=>i.userData.hov=i===o);
  const tip=document.getElementById('rtip');if(o){const k=o.userData.rk;tip.textContent=k.label;tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+10+'px';tip.style.display='block';}else tip.style.display='none';});
-renderer.domElement.addEventListener('pointerup',e=>{if(!RM.on||!rdown||Math.hypot(e.clientX-rdown[0],e.clientY-rdown[1])>6)return;const o=roomPick(e);if(!o)return;const k=o.userData.rk;
+renderer.domElement.addEventListener('pointerup',e=>{if(!RM.on||!rdown||Math.hypot(e.clientX-rdown[0],e.clientY-rdown[1])>6)return;const o=roomPick(e);if(!o)return;const k=o.userData.rk;if(k.t!=='phone')RM.unzoom();
  if(k.t==='door'){SFX.click();exitRoom();return;}
  if(k.t==='light'){RM.toggleLight();return;}
  if(k.t==='award'){const [d,n,r]=RM.AW[k.i];card(`<small>AWARD · ${d}</small><h3>${r}</h3><p>${n}</p>`);}
- else if(k.t==='phone'){card(`<small>CONTACT</small><h3>심아일랜드에게 연락하기</h3><p><span>인스타그램</span><a href="https://www.instagram.com/simile_land/" target="_blank" rel="noopener">@simile_land</a></p><p><span>섭외 문의</span><a href="mailto:simileland@kyte.kr">simileland@kyte.kr</a></p>`);SFX.kid();}
- else{const [n,r,c,ig,inst]=RM.MEM[k.i];card(`<small style="color:#${c.toString(16).padStart(6,'0')}">${inst} ●</small><h3>${n}</h3><p>${r}</p><p><a href="https://www.instagram.com/${ig}/" target="_blank" rel="noopener">@${ig}</a></p>`);}});
+ else if(k.t==='phone'){RM.zoomTo(o,16);card(`<small>CONTACT</small><p style="margin-top:10px"><span>인스타그램</span><a href="https://www.instagram.com/simile_land/" target="_blank" rel="noopener">@simile_land</a></p><p><span>섭외 문의</span><a href="mailto:simileland@kyte.kr">simileland@kyte.kr</a></p>`);SFX.kid();}
+ else{const [n,r,c,ig,inst,ph]=RM.MEM[k.i],col='#'+c.toString(16).padStart(6,'0');card(`<img class="mp" src="prof/${ph}.webp" alt="${n} 프로필 사진"><div class="mt"><small style="color:${col}"><i style="background:${col}"></i>${inst}</small><h3>${n}</h3><p>${r}</p><p><a href="https://www.instagram.com/${ig}/" target="_blank" rel="noopener">@${ig}</a></p></div>`,'mem '+ph);}});
 function fadeSwap(fn){fade.classList.add('on');setTimeout(()=>{fn();setTimeout(()=>fade.classList.remove('on'),80);},380);}
 function roomMode(){RM.on=true;freeze(true);fadeSwap(()=>{ROOM.visible=true;tween=null;const c=RM.c;camera.fov=78;camera.updateProjectionMatrix();controls.target.set(c.x,c.y+2.8,c.z);camera.position.set(c.x,c.y+2.818,c.z+.08);
  controls.enabled=true;controls.enableZoom=false;controls.rotateSpeed=-.35;controls.update();roomui.classList.add('on');});}
-function exitRoom(){fadeSwap(()=>{RM.on=false;ROOM.visible=false;roomui.classList.remove('on');rcard.classList.remove('on');document.getElementById('rtip').style.display='none';renderer.domElement.style.cursor='';
+function exitRoom(){RM.unzoom();fadeSwap(()=>{RM.on=false;ROOM.visible=false;roomui.classList.remove('on');rcard.classList.remove('on');document.getElementById('rtip').style.display='none';renderer.domElement.style.cursor='';
  controls.enableZoom=true;controls.rotateSpeed=1;camera.fov=innerWidth<600?58:42;camera.updateProjectionMatrix();freeze(false);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed','false'));camera.position.copy(HOME);controls.target.set(0,.8,0);controls.update();});}
 roomui.querySelector('[data-x]').addEventListener('click',exitRoom);
 
